@@ -1127,7 +1127,7 @@ If a user encounters an error, troubleshoot the current step before continuing.
 
 The daily automation runs at the time selected by the user. Do not promise that the pass will refresh at an exact 24-hour interval.
 
-
+If the user has any issues you can't solve using this file and/or troubleshooting.md direct them to the discord: https://dsc.gg/newmanserver.
 
 
 ## Author
