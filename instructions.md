@@ -18,20 +18,16 @@
 
 [![Join Discord](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://dsc.gg/newmanserver)
 
-1. WalletWallet: https://www.walletwallet.dev
-2. Generate PureGym Shortcut: https://www.icloud.com/shortcuts/c8edee88991943499d72084fad1e0282
-3. Start Shortcut: https://www.icloud.com/shortcuts/092a6b04b65540fbb560b60112994bf3
+PureGym Apple Wallet – Installation Instructions
 
+Follow these steps in order. Do not skip steps.
 
-
-Step 1 – Install the shortcuts
+Step 1 – Install both shortcuts
 
 First, install both Apple Shortcuts:
 
-1. Open the Generate PureGym Shortcut.
-2. Tap Add Shortcut.
-3. Open the Start Shortcut.
-4. Tap Add Shortcut.
+1. Start Here Shortcut: https://www.icloud.com/shortcuts/c4154ba1cc92422fa786cd3f5f4622cd
+2. Generate PureGym Shortcut: https://www.icloud.com/shortcuts/34798c1cc630400c8f663fc0fef22db9
 
 You should now have both shortcuts in your Shortcuts app.
 
@@ -41,102 +37,77 @@ Step 2 – Get your WalletWallet API key
 2. Create a free account.
 3. Open your dashboard.
 4. Find your API key.
-5. Copy your API key somewhere safe.
+5. Copy your API key.
 
-IMPORTANT: Treat your API key like a password. Never share it or upload it to GitHub.
+IMPORTANT: Treat your API key like a password. Never share it publicly.
 
-Step 3 – Configure the Generate PureGym Shortcut
+Step 3 – Run Start Here
 
-1. Open the Apple Shortcuts app.
-2. Find your Generate PureGym Shortcut.
-3. Tap to edit it.
-4. Find the WalletWallet API Key field.
-5. Paste your API key.
-6. Enter your PureGym email address.
-7. Enter your PureGym PIN.
-8. Leave Pass Number blank until Step 5.
+This step must be completed before configuring Generate PureGym.
 
+1. Open the Shortcuts app.
+2. Find and run Start Here.
+3. When prompted, enter your WalletWallet API key.
+4. Wait for the shortcut to finish.
+5. It will create your initial WalletWallet pass.
+6. A WalletWallet webpage will open.
+7. Select Add to Wallet.
+8. Tap Add to add the pass to Apple Wallet.
 
-Make sure your details are entered correctly.
+IMPORTANT: Your pass will initially display a placeholder QR code. This is expected. Your actual PureGym membership QR code will be added in a later step.
 
-Step 4 – Generate your Wallet pass
+Step 4 – Configure Generate PureGym
 
-1. Open your Start Shortcut.
-2. Run it.
-3. It will ask for your API key.
-4. It will open a WalletWallet webpage.
-5. Select Add to Wallet.
-6. Tap Add to add the pass to Apple Wallet.
+Now configure your PureGym login details.
 
-Your pass will initially appear with a false QR code. This is normal at this stage.
+1. Open the Shortcuts app.
+2. Find Generate PureGym.
+3. Tap it to edit it.
+4. Find the Email text field near the beginning of the shortcut.
+5. Replace Email with your PureGym account email address.
+6. Find the PIN text field.
+7. Replace PIN with your PureGym membership PIN.
 
-Step 5 – Get your Pass Number
+Step 5 – Generate your actual PureGym QR code
 
-Now you need to connect your Wallet pass to the Generate PureGym shortcut.
+1. Open Generate PureGym.
+2. Press the play button to run it.
+3. Wait for the shortcut to finish.
+4. Open Apple Wallet.
+5. Your PureGym membership QR code should now appear on your pass.
 
-1. Open the WalletWallet page again.
-2. Go to the URL field.
-3. Copy everything after /p/ in the URL.
+You can now use your Apple Wallet pass to enter PureGym.
 
-For example, if the URL looks like:
+Step 6 – Automatic updates
 
-https://example.com/p/ABC123456
+Your membership QR code needs to refresh regularly.
 
-You only need:
+The automatic updater is configured to run daily at midnight.
 
-ABC123456
-
-5. Open Shortcuts.
-6. Find Generate PureGym.
-7. Tap to edit it.
-8. Find the Pass Number field.
-9. Replace its existing value with the code you just copied.
-
-Step 6 – Set up automatic updates
-
-Now let’s make sure your QR code refreshes automatically.
-
-1. Open the Generate Shortcut editor.
-2. Go to Automation.
-3. Tap the on button.
-4. Select Time of Day.
-6. Set it to repeat Daily.
-8. Set the automation to run automatically, if prompted.
-
-Recommended: Choose a time that isn’t midnight. I recommend avoiding 12:00 AM because it can sometimes cause delays.
+Make sure the relevant time-of-day automation is enabled in Shortcuts and set to run automatically.
 
 Step 7 – Test everything
 
-Almost finished!
+1. Run Generate PureGym manually.
+2. Wait for it to finish.
+3. Open Apple Wallet.
+4. Check that your QR code is present.
+5. Check that the QR code updates successfully.
 
-1. Open your Generate PureGym shortcut.
-2. Press the play button to run it manually.
-3. Wait for it to finish.
-4. Open Apple Wallet.
-5. Check that your PureGym pass has updated.
-
-Your shortcut should now automatically refresh your pass at the time you selected.
-
-🎉 You’re done!
-
-You should now have your PureGym membership QR code available directly in Apple Wallet.
-
-No need to open the PureGym app every time you visit the gym.
-
-Your scheduled automation will run the shortcut to refresh the pass.
-
-⸻
-
-* This is an unofficial community project and is not affiliated with or endorsed by PureGym.
-* WalletWallet pricing and API limits may change. Check its website for current terms.
+Your pass should now refresh automatically each day.
 
 Troubleshooting
 
 Problem	What to try
-Pass has no QR code	Run Generate PureGym manually.
-Pass doesn’t update	Check your API key and Pass Number.
-Shortcut fails	Check your PureGym email and PIN.
-Automation doesn’t run	Check your daily automation settings.
-Wallet pass is missing	Run Start again and add the pass to Wallet.
+API key incorrect	Check your WalletWallet API key.
+Email or PIN incorrect	Check your PureGym login details.
+Pass not found	Check that Start Here completed successfully and saved the Pass Number.
+Pass has a placeholder QR code	Run Generate PureGym.
+Pass does not update	Check your API key, Pass Number and internet connection.
+Automation does not run	Check your daily automation settings.
 
-Enjoy your PureGym membership in Apple Wallet! 💪
+⸻
+
+This is an unofficial community project and is not affiliated with or endorsed by PureGym.
+
+WalletWallet pricing and API limits may change. Check its website for current terms.
