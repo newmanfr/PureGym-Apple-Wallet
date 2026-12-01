@@ -1,7 +1,4 @@
 [![Open in ChatGPT][chatgpt-badge]][chatgpt-setup]
-[![Open in Claude][claude-badge]][claude-setup]
-[![Open in Gemini][gemini-badge]][gemini-setup]
-[![Open in Grok][grok-badge]][grok-setup]
 
 <a href="https://github.com/newmanfr/PureGym-Apple-Wallet">
   <img src="assets/puregym.png" alt="PureGym" height="150"><img src="assets/awallet.png" alt="Apple Wallet" height="150">
