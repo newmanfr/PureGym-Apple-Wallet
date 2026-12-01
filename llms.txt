@@ -67,122 +67,1016 @@ No.
 ### Is this an official PureGym application?
 No. This is an independent community project and is not affiliated with PureGym.
 
+Start Here Shortcut, this is the one users need to start with
+
+{
+  "WFWorkflowMinimumClientVersionString": "900",
+  "WFWorkflowMinimumClientVersion": 900,
+  "WFWorkflowIcon": {
+    "WFWorkflowIconStartColor": 2071128575,
+    "WFWorkflowIconGlyphNumber": 61440
+  },
+  "WFWorkflowClientVersion": "5114.0.8.3",
+  "WFWorkflowOutputContentItemClasses": [],
+  "WFWorkflowHasOutputFallback": false,
+  "WFWorkflowActions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.ask",
+      "WFWorkflowActionParameters": {
+        "WFAllowsMultilineText": false,
+        "WFAskActionDefaultAnswer": "",
+        "UUID": "B8BE77E0-DA78-4F38-B94F-971F9AD9D821",
+        "WFAskActionPrompt": "What's your WalletWallet API key?"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
+      "WFWorkflowActionParameters": {
+        "WFHTTPHeaders": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "Authorization"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "Bearer ￼",
+                    "attachmentsByRange": {
+                      "{7, 1}": {
+                        "OutputUUID": "B8BE77E0-DA78-4F38-B94F-971F9AD9D821",
+                        "Type": "ActionOutput",
+                        "OutputName": "Provided Input"
+                      }
+                    }
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "Content-Type"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "application/json"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "ShowHeaders": false,
+        "UUID": "2B0B430C-A638-43E9-92F3-1C1E69BDC9F8",
+        "WFJSONValues": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "barcodeValue"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "1"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "barcodeFormat"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "QR"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "title"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "PureGym"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "logoText"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "tt: newman.fr"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "description"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "PureGym Apple Wallet"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "organizationName"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "PureGym"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "WFURL": "https://api.walletwallet.dev/api/passes",
+        "WFHTTPMethod": "POST"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "Type": "ActionOutput",
+              "OutputName": "Contents of URL",
+              "OutputUUID": "2B0B430C-A638-43E9-92F3-1C1E69BDC9F8",
+              "Aggrandizements": [
+                {
+                  "Type": "WFCoercionVariableAggrandizement",
+                  "CoercionItemClass": "WFStringContentItem"
+                }
+              ]
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "WFControlFlowMode": 0,
+        "WFConditionalActionString": "\"Invalid Authorization header format. Expected: Bearer ww_live_<key>\"",
+        "GroupingIdentifier": "B6BD19DE-1CA0-499C-AE64-D554A55A5D9F",
+        "WFCondition": 4
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.notification",
+      "WFWorkflowActionParameters": {
+        "WFNotificationActionBody": "Your API Key is incorrect.",
+        "UUID": "A3AAF9A5-1B7F-4BEB-AA0D-005C223AAF71",
+        "WFNotificationActionSound": true,
+        "WFNotificationActionTitle": "Error Making Pass"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.exit",
+      "WFWorkflowActionParameters": {}
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "GroupingIdentifier": "B6BD19DE-1CA0-499C-AE64-D554A55A5D9F",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFControlFlowMode": 2,
+        "GroupingIdentifier": "B6BD19DE-1CA0-499C-AE64-D554A55A5D9F",
+        "UUID": "63105A15-37A2-4851-9C08-633CD3F32E88"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "OutputUUID": "2B0B430C-A638-43E9-92F3-1C1E69BDC9F8",
+            "Type": "ActionOutput",
+            "OutputName": "Contents of URL"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFDictionaryKey": "shareUrl",
+        "UUID": "B725E48C-1E41-49B0-A6AA-FE185E894057"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.openurl",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "OutputUUID": "B725E48C-1E41-49B0-A6AA-FE185E894057",
+            "Type": "ActionOutput",
+            "OutputName": "Dictionary Value"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "UUID": "B5BD85AA-F00D-4DAB-80CD-4C16796C78D2"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.text.split",
+      "WFWorkflowActionParameters": {
+        "WFTextCustomSeparator": "https://pass.walletwallet.dev/p/",
+        "UUID": "5157C55D-5059-4815-A691-C51AC2957D51",
+        "WFTextSeparator": "Custom",
+        "text": {
+          "Value": {
+            "OutputUUID": "B725E48C-1E41-49B0-A6AA-FE185E894057",
+            "Type": "ActionOutput",
+            "OutputName": "Dictionary Value"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getitemfromlist",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "OutputUUID": "5157C55D-5059-4815-A691-C51AC2957D51",
+            "Type": "ActionOutput",
+            "OutputName": "Split Text"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFItemSpecifier": "Last Item",
+        "UUID": "D2ED0366-0ECB-4322-94C2-6C83EEDAD40D"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.setstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "D2ED0366-0ECB-4322-94C2-6C83EEDAD40D",
+                "Type": "ActionOutput",
+                "OutputName": "Item from List"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "WalletWallet Pass Number"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.setstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "B8BE77E0-DA78-4F38-B94F-971F9AD9D821",
+                "Type": "ActionOutput",
+                "OutputName": "Provided Input"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "WalletWallet API Key"
+      }
+    }
+  ],
+  "WFWorkflowInputContentItemClasses": [
+    "WFAppContentItem",
+    "WFAppStoreAppContentItem",
+    "WFArticleContentItem",
+    "WFContactContentItem",
+    "WFDateContentItem",
+    "WFEmailAddressContentItem",
+    "WFFolderContentItem",
+    "WFGenericFileContentItem",
+    "WFImageContentItem",
+    "WFiTunesProductContentItem",
+    "WFLocationContentItem",
+    "WFDCMapsLinkContentItem",
+    "WFAVAssetContentItem",
+    "WFPDFContentItem",
+    "WFPhoneNumberContentItem",
+    "WFRichTextContentItem",
+    "WFSafariWebPageContentItem",
+    "WFStringContentItem",
+    "WFURLContentItem"
+  ],
+  "WFWorkflowImportQuestions": [],
+  "WFWorkflowTypes": [
+    "WFWorkflowTypeShowInSearch"
+  ],
+  "WFQuickActionSurfaces": [],
+  "WFWorkflowHasShortcutInputVariables": false
+}
+
 Generate PureGym Shortcut
 
 The Generate PureGym shortcut is an Apple Shortcuts workflow included in the PureGym Apple Wallet project. It automatically authenticates with PureGym, retrieves the user’s membership QR code and sends it to WalletWallet to update their Apple Wallet pass.
 
-The shortcut consists of the following 11 actions, in this exact order:
-
-Action 1: Text
-
-Value: Email
-
-Stores the user’s PureGym account email address. This is used as the username during authentication.
-
-Action 2: Text
-
-Value: PIN
-
-Stores the user’s PureGym account PIN/password. This is used during authentication.
-
-Action 3: Text
-
-Value: WalletWallet Pass Number
-
-Stores the identifier of the WalletWallet pass that will be updated.
-
-Action 4: Text
-
-Value: WalletWallet API key
-
-Stores the API key required to authenticate requests to WalletWallet.
-
-Action 5: Get Contents of URL
-
-URL: https://auth.puregym.com/connect/token
-
-Method: POST
-
-Headers:
-
-* Authorization: Basic authentication.
-* Content-Type: application/x-www-form-urlencoded
-
-Form body:
-
-* grant_type: password
-* username: Email variable
-* password: PIN variable
-* scope: pgcapi offline_access (visible portion)
-
-Sends the user’s PureGym login credentials to the PureGym authentication server and requests an access token.
-
-Action 6: Get Dictionary from Input
-
-Takes the response from Action 5 and converts it into a Dictionary.
-
-This makes the authentication response accessible as individual key-value pairs.
-
-Action 7: Get Value for Key
-
-Key: access_token
-
-Extracts the access token from the authentication Dictionary.
-
-The resulting access token is used to authenticate the next PureGym API request.
-
-Action 8: Get Contents of URL
-
-URL: https://capi.puregym.com/api/v2/member/qrcode
-
-Method: GET
-
-Header:
-
-* Authorization: Bearer [access_token from Action 7]
-
-Sends an authenticated request to PureGym’s member QR code endpoint.
-
-This retrieves the QR code associated with the authenticated user’s membership.
-
-Action 9: Get Dictionary from Input
-
-Takes the response from Action 8 and converts it into a Dictionary.
-
-This allows the shortcut to extract the QR code from the response.
-
-Action 10: Get Value for Key
-
-Key: QrCode
-
-Extracts the user’s actual membership QR code from the Dictionary produced by Action 9.
-
-This is the barcode data that will be transferred to WalletWallet.
-
-Action 11: Get Contents of URL
-
-URL: https://api.walletwallet.dev/api/passes/{WalletWallet Pass Number}
-
-Method: PUT
-
-The pass number is supplied by Action 3.
-
-Headers:
-
-* Authorization: Bearer [WalletWallet API key from Action 4]
-* Content-Type: application/json
-
-Request body: JSON
-
-Visible fields:
-
-* barcodeV...: Dictionary Value from Action 10 (the PureGym QR code).
-* barcodeF...: QR
-* title: PureGym
-
-Sends the retrieved PureGym QR code and pass configuration to WalletWallet, updating the specified pass.
-
-The complete names of the first two JSON fields are not readable in the supplied screenshots and should not be assumed.
+{
+  "WFWorkflowTriggers": [
+    {
+      "WFTriggerIdentifier": "WFTimeOfDayTrigger",
+      "WFTriggerUUID": "D9B69FA0-AE40-4AC3-8C69-A1256643F4D7",
+      "WFTriggerSerializedParameters": {
+        "WFTime": {
+          "__type__": "date",
+          "__value__": 1791154818
+        },
+        "WFTimeComponents": {
+          "minute": 0,
+          "hour": 0
+        }
+      }
+    }
+  ],
+  "WFWorkflowMinimumClientVersionString": "900",
+  "WFWorkflowMinimumClientVersion": 900,
+  "WFWorkflowIcon": {
+    "WFWorkflowIconStartColor": 1440408063,
+    "WFWorkflowIconGlyphNumber": 59807
+  },
+  "WFWorkflowClientVersion": "5037.111",
+  "WFWorkflowOutputContentItemClasses": [],
+  "WFWorkflowHasOutputFallback": false,
+  "WFWorkflowActions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "WFTextActionText": "Email",
+        "UUID": "CF4074EB-34EA-4F19-ABBE-809EE60EF617"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "WFTextActionText": "PIN",
+        "UUID": "CFCEAABF-16D3-4905-AFE0-969C3206397D"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionParameters": {
+        "WFTextActionText": "Don't change anything below unless you know what you're doing.",
+        "UUID": "DD2EBA71-B385-4D76-A3DA-2D4B93D0FBA4"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "WalletWallet API Key",
+        "UUID": "83297CDF-69B4-4231-B061-A782FF009D15"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "WalletWallet Pass Number",
+        "UUID": "812D141C-5CAD-4430-BD3D-6E618F9E7EB7"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
+      "WFWorkflowActionParameters": {
+        "WFHTTPHeaders": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "Authorization"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "Basic cm8uY2xpZW50Og=="
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "Content-Type"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "application/x-www-form-urlencoded"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "UUID": "F228F88C-DB39-4DDF-A450-399C197F090A",
+        "ShowHeaders": true,
+        "WFURL": "https://auth.puregym.com/connect/token",
+        "WFHTTPMethod": "POST",
+        "WFHTTPBodyType": "Form",
+        "WFFormValues": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "grant_type"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "password"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "username"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "￼",
+                    "attachmentsByRange": {
+                      "{0, 1}": {
+                        "OutputUUID": "CF4074EB-34EA-4F19-ABBE-809EE60EF617",
+                        "Type": "ActionOutput",
+                        "OutputName": "Text"
+                      }
+                    }
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "password"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "￼",
+                    "attachmentsByRange": {
+                      "{0, 1}": {
+                        "OutputUUID": "CFCEAABF-16D3-4905-AFE0-969C3206397D",
+                        "Type": "ActionOutput",
+                        "OutputName": "Text"
+                      }
+                    }
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "scope"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "    pgcapi offline_access"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "Type": "ActionOutput",
+              "OutputName": "Contents of URL",
+              "OutputUUID": "F228F88C-DB39-4DDF-A450-399C197F090A",
+              "Aggrandizements": [
+                {
+                  "Type": "WFCoercionVariableAggrandizement",
+                  "CoercionItemClass": "WFStringContentItem"
+                }
+              ]
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "WFControlFlowMode": 0,
+        "WFConditionalActionString": "{\"error\":\"invalid_grant\",\"error_description\":\"invalid_username_or_password\"}",
+        "GroupingIdentifier": "B16CB3AF-FED3-4155-A546-F2B99C3AB464",
+        "WFCondition": 99
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.notification",
+      "WFWorkflowActionParameters": {
+        "WFNotificationActionBody": "Your email or PIN is incorrect.",
+        "UUID": "D9140560-9A9B-4569-BEA5-DD4678C96ABD",
+        "WFNotificationActionSound": true,
+        "WFNotificationActionTitle": "Error Making Pass"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.exit",
+      "WFWorkflowActionParameters": {}
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFControlFlowMode": 2,
+        "GroupingIdentifier": "B16CB3AF-FED3-4155-A546-F2B99C3AB464",
+        "UUID": "D63E044D-CB27-433D-82D3-D38E3521DAE1"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.detect.dictionary",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "OutputUUID": "F228F88C-DB39-4DDF-A450-399C197F090A",
+            "Type": "ActionOutput",
+            "OutputName": "Contents of URL"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "UUID": "D73F1E2E-9C1F-46D1-99EF-1D652D100FA7"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "OutputUUID": "D73F1E2E-9C1F-46D1-99EF-1D652D100FA7",
+            "Type": "ActionOutput",
+            "OutputName": "Dictionary"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFDictionaryKey": "access_token",
+        "UUID": "413E57F0-FFD1-42EC-A51F-7FF924F8A50F"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
+      "WFWorkflowActionParameters": {
+        "WFHTTPHeaders": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "Authorization"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "Bearer ￼",
+                    "attachmentsByRange": {
+                      "{7, 1}": {
+                        "OutputUUID": "413E57F0-FFD1-42EC-A51F-7FF924F8A50F",
+                        "Type": "ActionOutput",
+                        "OutputName": "Dictionary Value"
+                      }
+                    }
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "ShowHeaders": true,
+        "UUID": "4B11858F-658B-44A3-BA62-ACEF0FC1503C",
+        "WFURL": "https://capi.puregym.com/api/v2/member/qrcode"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.detect.dictionary",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "OutputUUID": "4B11858F-658B-44A3-BA62-ACEF0FC1503C",
+            "Type": "ActionOutput",
+            "OutputName": "Contents of URL"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "UUID": "021FF65B-BE57-4ABE-B933-A825AB1B141E"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getvalueforkey",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "OutputUUID": "021FF65B-BE57-4ABE-B933-A825AB1B141E",
+            "Type": "ActionOutput",
+            "OutputName": "Dictionary"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
+        },
+        "WFDictionaryKey": "QrCode",
+        "UUID": "AEF4F3C0-7F6F-4937-97DC-FE6F0271F846"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.downloadurl",
+      "WFWorkflowActionParameters": {
+        "WFJSONValues": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "barcodeValue"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "        ￼",
+                    "attachmentsByRange": {
+                      "{8, 1}": {
+                        "OutputUUID": "AEF4F3C0-7F6F-4937-97DC-FE6F0271F846",
+                        "Type": "ActionOutput",
+                        "OutputName": "Dictionary Value"
+                      }
+                    }
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "barcodeFormat"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "QR"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "title"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "PureGym"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "WFHTTPHeaders": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "Authorization"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "        Bearer ￼",
+                    "attachmentsByRange": {
+                      "{15, 1}": {
+                        "OutputUUID": "83297CDF-69B4-4231-B061-A782FF009D15",
+                        "Type": "ActionOutput",
+                        "OutputName": "WalletWallet API Key"
+                      }
+                    }
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "Content-Type"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "        application/json"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        },
+        "UUID": "5C6666D0-27C8-4C50-97E9-51E82A6C82A5",
+        "ShowHeaders": true,
+        "WFHTTPMethod": "PUT",
+        "WFURL": {
+          "Value": {
+            "string": "https://api.walletwallet.dev/api/passes/￼",
+            "attachmentsByRange": {
+              "{40, 1}": {
+                "OutputUUID": "812D141C-5CAD-4430-BD3D-6E618F9E7EB7",
+                "Type": "ActionOutput",
+                "OutputName": "WalletWallet Pass Number"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFHTTPBodyType": "JSON",
+        "WFFormValues": {
+          "Value": {
+            "WFDictionaryFieldValueItems": [
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "    barcodeFormat"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "QR"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "    logoText"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "PureGym"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "    description"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "PureGym Membership"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              },
+              {
+                "WFItemType": 0,
+                "WFKey": {
+                  "Value": {
+                    "string": "    organizationName"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFValue": {
+                  "Value": {
+                    "string": "PureGym"
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFDictionaryFieldValue"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "Type": "ActionOutput",
+              "OutputName": "Contents of URL",
+              "OutputUUID": "5C6666D0-27C8-4C50-97E9-51E82A6C82A5",
+              "Aggrandizements": [
+                {
+                  "Type": "WFCoercionVariableAggrandizement",
+                  "CoercionItemClass": "WFStringContentItem"
+                }
+              ]
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "WFControlFlowMode": 0,
+        "WFConditionalActionString": "\"Invalid Authorization header format. Expected: Bearer ww_live_<key>\"",
+        "GroupingIdentifier": "8228E03C-19BB-432C-8A45-B0EA21078AC6",
+        "WFCondition": 99
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.notification",
+      "WFWorkflowActionParameters": {
+        "WFNotificationActionBody": "Your API key is incorrect.",
+        "UUID": "17165527-45FC-4D4D-A14D-F7C8B257F325",
+        "WFNotificationActionSound": true,
+        "WFNotificationActionTitle": "Error Making Pass"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.exit",
+      "WFWorkflowActionParameters": {}
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFControlFlowMode": 2,
+        "GroupingIdentifier": "8228E03C-19BB-432C-8A45-B0EA21078AC6",
+        "UUID": "FF097E5A-698E-412D-8D3D-1856C32D6F23"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "Type": "ActionOutput",
+              "OutputName": "Contents of URL",
+              "OutputUUID": "5C6666D0-27C8-4C50-97E9-51E82A6C82A5",
+              "Aggrandizements": [
+                {
+                  "Type": "WFCoercionVariableAggrandizement",
+                  "CoercionItemClass": "WFStringContentItem"
+                }
+              ]
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "WFControlFlowMode": 0,
+        "WFConditionalActionString": "\"Pass not found\"",
+        "GroupingIdentifier": "02203C06-5393-4796-A3D7-61FEF6A3D044",
+        "WFCondition": 99
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.notification",
+      "WFWorkflowActionParameters": {
+        "WFNotificationActionBody": "Your Pass Number is incorrect.",
+        "UUID": "DF69C248-82E3-444C-8948-C26813DD7BC9",
+        "WFNotificationActionSound": true,
+        "WFNotificationActionTitle": "Error Making Pass"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.exit",
+      "WFWorkflowActionParameters": {}
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFControlFlowMode": 2,
+        "GroupingIdentifier": "02203C06-5393-4796-A3D7-61FEF6A3D044",
+        "UUID": "CDA7E16C-8AA3-4957-8131-1DEC86043BEF"
+      }
+    }
+  ],
+  "WFWorkflowInputContentItemClasses": [
+    "WFAppContentItem",
+    "WFAppStoreAppContentItem",
+    "WFArticleContentItem",
+    "WFContactContentItem",
+    "WFDateContentItem",
+    "WFEmailAddressContentItem",
+    "WFFolderContentItem",
+    "WFGenericFileContentItem",
+    "WFImageContentItem",
+    "WFiTunesProductContentItem",
+    "WFLocationContentItem",
+    "WFDCMapsLinkContentItem",
+    "WFAVAssetContentItem",
+    "WFPDFContentItem",
+    "WFPhoneNumberContentItem",
+    "WFRichTextContentItem",
+    "WFSafariWebPageContentItem",
+    "WFStringContentItem",
+    "WFURLContentItem"
+  ],
+  "WFWorkflowImportQuestions": [],
+  "WFQuickActionSurfaces": [],
+  "WFWorkflowTypes": [
+    "Watch",
+    "WFWorkflowTypeShowInSearch"
+  ],
+  "WFWorkflowHasShortcutInputVariables": false
+}
 
 ⸻
 
