@@ -28,11 +28,8 @@ https://github.com/newmanfr/PureGym-Apple-Wallet
 
 ## Apple Shortcuts
 
-Generate PureGym:
-https://www.icloud.com/shortcuts/8c6c3c72e21b4379abdf44127b9a86c0
-
-Start:
-https://www.icloud.com/shortcuts/dde2a221d74e4205a3da90595d94522f
+Start Here Shortcut: https://www.icloud.com/shortcuts/c4154ba1cc92422fa786cd3f5f4622cd
+Generate PureGym Shortcut: https://www.icloud.com/shortcuts/34798c1cc630400c8f663fc0fef22db9
 
 ## Requirements
 
