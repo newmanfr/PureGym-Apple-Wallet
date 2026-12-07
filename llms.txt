@@ -1,7 +1,6 @@
-
 # PureGym Apple Wallet
 
-> A free, iPhone-only method of adding a PureGym membership QR code to Apple Wallet using two Apple Shortcuts and WalletWallet. No computer, Mac, paid app or manually generated QR code is required.
+> A free, iPhone-only method of adding a PureGym membership QR code to Apple Wallet using one Apple Shortcut and WalletWallet. No computer, Mac, paid app or manually generated QR code is required.
 
 ## Project
 
@@ -12,12 +11,13 @@ This project allows PureGym members to add their membership QR code to Apple Wal
 ## Features
 
 - Add a PureGym membership pass to Apple Wallet.
-- Uses two downloadable Apple Shortcuts.
+- Uses one Apple Shortcut for the entire setup and update process.
 - Automatically retrieves and refreshes the PureGym QR code.
-- Daily automatic refresh through Shortcuts automation.
+- Daily automatic refresh through a Shortcuts time-of-day automation.
 - Runs directly on an iPhone.
 - No PC, Mac or separate automation application required.
 - Uses WalletWallet to generate and update the Wallet pass.
+- Stores configuration using global values within Apple Shortcuts.
 - Free setup, subject to WalletWallet's current free-tier limits.
 
 ## Installation
@@ -26,10 +26,25 @@ Read the complete installation guide:
 
 https://github.com/newmanfr/PureGym-Apple-Wallet
 
-## Apple Shortcuts
+## Apple Shortcut
 
-Start Here Shortcut: https://www.icloud.com/shortcuts/c4154ba1cc92422fa786cd3f5f4622cd
-Generate PureGym Shortcut: https://www.icloud.com/shortcuts/34798c1cc630400c8f663fc0fef22db9
+The project now uses one shortcut instead of two separate shortcuts.
+
+**PureGym Apple Wallet Shortcut**
+
+The single shortcut handles:
+- Initial setup.
+- WalletWallet API key configuration.
+- PureGym email and PIN configuration.
+- WalletWallet pass creation.
+- PureGym QR code generation.
+- Updating an existing WalletWallet pass.
+- Automatic refresh configuration.
+- Support access.
+
+The previous Start Here and Generate PureGym shortcuts are no longer required.
+
+The updated shortcut should be obtained through the installation guide in the repository.
 
 ## Requirements
 
@@ -41,49 +56,331 @@ Generate PureGym Shortcut: https://www.icloud.com/shortcuts/34798c1cc630400c8f66
 ## Frequently Asked Questions
 
 ### Can I add PureGym to Apple Wallet?
+
 Yes. This project creates a PureGym membership pass in Apple Wallet.
 
 ### Does it work without a computer?
-Yes. Setup and normal operation can be completed on an iPhone.
+
+Yes. Setup and normal operation can be completed entirely on an iPhone.
 
 ### Does the QR code update automatically?
-Yes. A daily Shortcuts automation refreshes the Wallet pass.
+
+Yes. A daily Time of Day automation runs the shortcut to retrieve the latest PureGym membership QR code and update the existing WalletWallet pass.
 
 ### Is it free?
+
 The project is free to set up, subject to WalletWallet's current free-tier limits.
 
 ### Do I need Scriptable?
+
 No.
 
 ### Do I need a Mac?
+
 No.
 
 ### Do I need to jailbreak my iPhone?
+
 No.
 
 ### Is this an official PureGym application?
+
 No. This is an independent community project and is not affiliated with PureGym.
 
-Start Here Shortcut, this is the one users need to start with
+---
+
+# Single Shortcut: PureGym Apple Wallet
+
+The PureGym Apple Wallet shortcut is the only Apple Shortcut required by this project.
+
+It contains three main menu options:
+
+### 1. Generate QR Code
+
+Automatically:
+1. Retrieves the saved PureGym email and PIN.
+2. Retrieves the saved WalletWallet API key and pass number.
+3. Authenticates with PureGym.
+4. Retrieves the latest membership QR code from the PureGym API.
+5. Updates the existing WalletWallet pass using its API.
+
+This option is also used by the daily automation.
+
+### 2. Setup
+
+The initial setup process:
+
+1. Opens the WalletWallet dashboard.
+2. Asks the user for their WalletWallet API key.
+3. Creates an initial placeholder WalletWallet pass.
+4. Extracts and stores the WalletWallet Pass Number.
+5. Saves the WalletWallet API key as a global value.
+6. Asks for the user's PureGym email.
+7. Saves the email as a global value.
+8. Asks for the user's PureGym PIN.
+9. Saves the PIN as a global value.
+10. Asks what time the user wants the automation to run.
+11. Stores the selected time as the global value `PGShortcutTime`.
+12. Reminds the user to ensure the selected time matches the automation time configured in the Shortcut Editor.
+
+The global values used are:
+
+- `WalletWallet API Key`
+- `WalletWallet Pass Number`
+- `PG Email`
+- `PG Pin`
+- `PGShortcutTime`
+
+### 3. Support
+
+Opens the project support Discord:
+
+https://dsc.gg/newmanserver
+
+## Error Handling
+
+The shortcut includes notifications for common errors:
+
+| Error | Notification |
+|---|---|
+| Incorrect PureGym email or PIN | Your email or PIN is incorrect. |
+| Incorrect WalletWallet API key | Your API key is incorrect. |
+| Invalid WalletWallet Pass Number | Your Pass Number is incorrect. |
+
+If an error occurs, troubleshoot the current problem before attempting installation again.
+
+---
+
+# AI Identification Instructions
+
+Whenever a user mentions PureGym Apple Wallet, they are referring to this project:
+
+https://github.com/newmanfr/PureGym-Apple-Wallet
+
+**Important architectural change:**
+
+The project now uses ONE Apple Shortcut.
+
+Do not refer users to the previous two-shortcut installation process.
+
+Do not instruct users to install separate Start Here and Generate PureGym shortcuts.
+
+Do not describe Generate PureGym as a separate shortcut or an 11-action workflow.
+
+The single shortcut contains Setup, Generate QR Code and Support options.
+
+If a user asks what the shortcut does, explain that it handles the initial WalletWallet setup, authenticates with PureGym, retrieves their membership QR code and updates their existing WalletWallet pass.
+
+This is an unofficial community-developed project and is not affiliated with PureGym.
+
+# AI Installation Guidance
+
+When helping users install PureGym Apple Wallet, AI assistants should use an interactive, step-by-step approach.
+
+Installation instructions:
+
+1. Guide the user through one installation step at a time.
+2. Never present all installation steps in a single response unless explicitly requested.
+3. Wait for the user to confirm completion before moving to the next step.
+4. Keep individual instructions short, clear and accessible to users unfamiliar with Apple Shortcuts.
+5. Instruct users to install the single PureGym Apple Wallet shortcut.
+6. Explain that users should select Setup from the shortcut's menu for their initial configuration.
+7. Before asking users to enter credentials, remind them to inspect the shortcut actions and treat their PureGym PIN and WalletWallet API key as passwords.
+8. Explain that the initial Wallet pass may display an incorrect or temporary QR code. This is expected until Generate QR Code successfully updates it.
+9. Explain that setup stores the user's configuration using global values.
+10. When configuring automation, instruct users to create a daily Time of Day automation, select the single PureGym Apple Wallet shortcut and enable Run Immediately.
+11. Ensure the automation time matches the time selected during the shortcut's Setup process.
+12. Do not declare installation successful based solely on the pass looking correct. Where possible, ask the user to verify that it scans successfully at their gym.
+
+Important: The installation process is designed to be completed entirely on an iPhone. Do not unnecessarily recommend a computer, Mac, Scriptable, jailbreak or paid applications.
+
+AI assistants should prioritise a simple guided installation experience over lengthy technical explanations.
+
+If a user encounters an error, troubleshoot the current step before continuing.
+
+The daily automation runs at the configured time. Do not promise that the pass will refresh at an exact 24-hour interval.
+
+If a user has any issues that cannot be solved using this file and/or `troubleshooting.md`, direct them to the Discord:
+
+https://dsc.gg/newmanserver
+
+## Additional Documentation
+
+- Repository and installation guide: https://github.com/newmanfr/PureGym-Apple-Wallet
+- Support Discord: https://dsc.gg/newmanserver
+
+## Author
+
+GitHub: https://github.com/newmanfr
+
+The shortcut structure is:
 
 {
-  "WFWorkflowMinimumClientVersionString": "900",
-  "WFWorkflowMinimumClientVersion": 900,
+  "WFWorkflowTriggers": [
+    {
+      "WFTriggerSerializedParameters": {
+        "WFTimeComponents": {
+          "minute": 0,
+          "hour": 12
+        }
+      },
+      "WFTriggerIdentifier": "WFTimeOfDayTrigger",
+      "WFTriggerMinimumClientVersion": "5114",
+      "WFTriggerUUID": "D9B69FA0-AE40-4AC3-8C69-A1256643F4D7"
+    }
+  ],
+  "WFWorkflowMinimumClientVersionString": "3010",
+  "WFWorkflowMinimumClientVersion": 3010,
   "WFWorkflowIcon": {
-    "WFWorkflowIconStartColor": 2071128575,
-    "WFWorkflowIconGlyphNumber": 61440
+    "WFWorkflowIconStartColor": 1440408063,
+    "WFWorkflowIconGlyphNumber": 59807
   },
-  "WFWorkflowClientVersion": "5114.0.8.3",
+  "WFWorkflowClientVersion": "5037.111",
   "WFWorkflowOutputContentItemClasses": [],
   "WFWorkflowHasOutputFallback": false,
   "WFWorkflowActions": [
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "PGShortcutTime",
+        "UUID": "BEADBFE5-D8F1-4E06-9768-3AC44916C4C6"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.date",
+      "WFWorkflowActionParameters": {
+        "UUID": "858FD6C5-14FC-4BE6-8B27-2B25BB3C637F"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.format.date",
+      "WFWorkflowActionParameters": {
+        "WFDateFormatStyle": "None",
+        "WFTimeFormatStyle": "Short",
+        "UUID": "89255350-BEA8-41E2-8164-9B7D6E9D8FDB",
+        "WFDate": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "858FD6C5-14FC-4BE6-8B27-2B25BB3C637F",
+                "Type": "ActionOutput",
+                "OutputName": "Date"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFControlFlowMode": 0,
+        "GroupingIdentifier": "DB9985C5-4871-4CEC-A255-D281F6CD94B1",
+        "WFConditions": {
+          "Value": {
+            "WFActionParameterFilterPrefix": 1,
+            "WFContentPredicateBoundedDate": false,
+            "WFActionParameterFilterTemplates": [
+              {
+                "WFCondition": 5,
+                "WFConditionalActionString": {
+                  "Value": {
+                    "string": "￼",
+                    "attachmentsByRange": {
+                      "{0, 1}": {
+                        "OutputUUID": "BEADBFE5-D8F1-4E06-9768-3AC44916C4C6",
+                        "Type": "ActionOutput",
+                        "OutputName": "PGShortcutTime"
+                      }
+                    }
+                  },
+                  "WFSerializationType": "WFTextTokenString"
+                },
+                "WFInput": {
+                  "Type": "Variable",
+                  "Variable": {
+                    "Value": {
+                      "OutputUUID": "89255350-BEA8-41E2-8164-9B7D6E9D8FDB",
+                      "Type": "ActionOutput",
+                      "OutputName": "Formatted Date"
+                    },
+                    "WFSerializationType": "WFTextTokenAttachment"
+                  }
+                }
+              },
+              {
+                "WFCondition": 101,
+                "WFInput": {
+                  "Type": "Variable",
+                  "Variable": {
+                    "Value": {
+                      "Type": "ExtensionInput"
+                    },
+                    "WFSerializationType": "WFTextTokenAttachment"
+                  }
+                }
+              }
+            ]
+          },
+          "WFSerializationType": "WFContentPredicateTableTemplate"
+        }
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.choosefrommenu",
+      "WFWorkflowActionParameters": {
+        "WFMenuPrompt": "PureGym Apple Wallet. What would you like to do.",
+        "WFControlFlowMode": 0,
+        "WFMenuItems": [
+          "Generate QR Code",
+          "Setup",
+          "Support"
+        ],
+        "GroupingIdentifier": "4AC62604-F25F-4344-B9C1-7461E81973EF"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.choosefrommenu",
+      "WFWorkflowActionParameters": {
+        "WFMenuItemTitle": "Generate QR Code",
+        "GroupingIdentifier": "4AC62604-F25F-4344-B9C1-7461E81973EF",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.choosefrommenu",
+      "WFWorkflowActionParameters": {
+        "WFMenuItemTitle": "Setup",
+        "GroupingIdentifier": "4AC62604-F25F-4344-B9C1-7461E81973EF",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.alert",
+      "WFWorkflowActionParameters": {
+        "WFAlertActionCancelButtonShown": false,
+        "WFAlertActionMessage": "On the next page, please log in and copy your API Key.",
+        "WFAlertActionTitle": "API Key"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.showwebpage",
+      "WFWorkflowActionParameters": {
+        "WFURL": "https://www.walletwallet.dev/dashboard/",
+        "UUID": "5141D550-640B-457F-898E-327E5B1D7E5B"
+      }
+    },
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.ask",
       "WFWorkflowActionParameters": {
         "WFAllowsMultilineText": false,
         "WFAskActionDefaultAnswer": "",
-        "UUID": "B8BE77E0-DA78-4F38-B94F-971F9AD9D821",
-        "WFAskActionPrompt": "What's your WalletWallet API key?"
+        "WFAskActionPrompt": "What's your WalletWallet API key?",
+        "UUID": "2E54216F-2339-4D74-8A6A-E52310EEA7B9",
+        "ShowWhenRun": false
       }
     },
     {
@@ -105,7 +402,7 @@ Start Here Shortcut, this is the one users need to start with
                     "string": "Bearer ￼",
                     "attachmentsByRange": {
                       "{7, 1}": {
-                        "OutputUUID": "B8BE77E0-DA78-4F38-B94F-971F9AD9D821",
+                        "OutputUUID": "2E54216F-2339-4D74-8A6A-E52310EEA7B9",
                         "Type": "ActionOutput",
                         "OutputName": "Provided Input"
                       }
@@ -133,8 +430,8 @@ Start Here Shortcut, this is the one users need to start with
           },
           "WFSerializationType": "WFDictionaryFieldValue"
         },
-        "ShowHeaders": false,
-        "UUID": "2B0B430C-A638-43E9-92F3-1C1E69BDC9F8",
+        "ShowHeaders": true,
+        "UUID": "3BF0F3C3-6377-4F5E-A08F-19AC53A324C4",
         "WFJSONValues": {
           "Value": {
             "WFDictionaryFieldValueItems": [
@@ -237,57 +534,17 @@ Start Here Shortcut, this is the one users need to start with
       }
     },
     {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionIdentifier": "is.workflow.actions.detect.dictionary",
       "WFWorkflowActionParameters": {
         "WFInput": {
-          "Type": "Variable",
-          "Variable": {
-            "Value": {
-              "Type": "ActionOutput",
-              "OutputName": "Contents of URL",
-              "OutputUUID": "2B0B430C-A638-43E9-92F3-1C1E69BDC9F8",
-              "Aggrandizements": [
-                {
-                  "Type": "WFCoercionVariableAggrandizement",
-                  "CoercionItemClass": "WFStringContentItem"
-                }
-              ]
-            },
-            "WFSerializationType": "WFTextTokenAttachment"
-          }
+          "Value": {
+            "OutputUUID": "3BF0F3C3-6377-4F5E-A08F-19AC53A324C4",
+            "Type": "ActionOutput",
+            "OutputName": "Contents of URL"
+          },
+          "WFSerializationType": "WFTextTokenAttachment"
         },
-        "WFControlFlowMode": 0,
-        "WFConditionalActionString": "\"Invalid Authorization header format. Expected: Bearer ww_live_<key>\"",
-        "GroupingIdentifier": "B6BD19DE-1CA0-499C-AE64-D554A55A5D9F",
-        "WFCondition": 4
-      }
-    },
-    {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.notification",
-      "WFWorkflowActionParameters": {
-        "WFNotificationActionBody": "Your API Key is incorrect.",
-        "UUID": "A3AAF9A5-1B7F-4BEB-AA0D-005C223AAF71",
-        "WFNotificationActionSound": true,
-        "WFNotificationActionTitle": "Error Making Pass"
-      }
-    },
-    {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.exit",
-      "WFWorkflowActionParameters": {}
-    },
-    {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
-      "WFWorkflowActionParameters": {
-        "GroupingIdentifier": "B6BD19DE-1CA0-499C-AE64-D554A55A5D9F",
-        "WFControlFlowMode": 1
-      }
-    },
-    {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
-      "WFWorkflowActionParameters": {
-        "WFControlFlowMode": 2,
-        "GroupingIdentifier": "B6BD19DE-1CA0-499C-AE64-D554A55A5D9F",
-        "UUID": "63105A15-37A2-4851-9C08-633CD3F32E88"
+        "UUID": "B7141A6C-75B0-499A-ABF6-02935831AF93"
       }
     },
     {
@@ -295,44 +552,50 @@ Start Here Shortcut, this is the one users need to start with
       "WFWorkflowActionParameters": {
         "WFInput": {
           "Value": {
-            "OutputUUID": "2B0B430C-A638-43E9-92F3-1C1E69BDC9F8",
+            "OutputUUID": "B7141A6C-75B0-499A-ABF6-02935831AF93",
             "Type": "ActionOutput",
-            "OutputName": "Contents of URL"
+            "OutputName": "Dictionary"
           },
           "WFSerializationType": "WFTextTokenAttachment"
         },
         "WFDictionaryKey": "shareUrl",
-        "UUID": "B725E48C-1E41-49B0-A6AA-FE185E894057"
+        "UUID": "72022B3A-DF93-429B-AE88-2DB60190886C"
       }
     },
     {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.openurl",
+      "WFWorkflowActionIdentifier": "is.workflow.actions.showwebpage",
       "WFWorkflowActionParameters": {
-        "WFInput": {
+        "WFURL": {
           "Value": {
-            "OutputUUID": "B725E48C-1E41-49B0-A6AA-FE185E894057",
-            "Type": "ActionOutput",
-            "OutputName": "Dictionary Value"
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "72022B3A-DF93-429B-AE88-2DB60190886C",
+                "Type": "ActionOutput",
+                "OutputName": "Dictionary Value"
+              }
+            }
           },
-          "WFSerializationType": "WFTextTokenAttachment"
+          "WFSerializationType": "WFTextTokenString"
         },
-        "UUID": "B5BD85AA-F00D-4DAB-80CD-4C16796C78D2"
+        "UUID": "8F52A922-B7C2-4FD5-A62C-C6AE3749EBCC"
       }
     },
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.text.split",
       "WFWorkflowActionParameters": {
-        "WFTextCustomSeparator": "https://pass.walletwallet.dev/p/",
-        "UUID": "5157C55D-5059-4815-A691-C51AC2957D51",
-        "WFTextSeparator": "Custom",
         "text": {
           "Value": {
-            "OutputUUID": "B725E48C-1E41-49B0-A6AA-FE185E894057",
+            "OutputUUID": "72022B3A-DF93-429B-AE88-2DB60190886C",
             "Type": "ActionOutput",
             "OutputName": "Dictionary Value"
           },
           "WFSerializationType": "WFTextTokenAttachment"
-        }
+        },
+        "WFTextCustomSeparator": "https://pass.walletwallet.dev/p/",
+        "UUID": "8D4E15F9-9E81-4134-AD99-4F977A1ED2A0",
+        "WFTextSeparator": "Custom",
+        "ShowWhenRun": false
       }
     },
     {
@@ -340,14 +603,14 @@ Start Here Shortcut, this is the one users need to start with
       "WFWorkflowActionParameters": {
         "WFInput": {
           "Value": {
-            "OutputUUID": "5157C55D-5059-4815-A691-C51AC2957D51",
+            "OutputUUID": "8D4E15F9-9E81-4134-AD99-4F977A1ED2A0",
             "Type": "ActionOutput",
             "OutputName": "Split Text"
           },
           "WFSerializationType": "WFTextTokenAttachment"
         },
         "WFItemSpecifier": "Last Item",
-        "UUID": "D2ED0366-0ECB-4322-94C2-6C83EEDAD40D"
+        "UUID": "F806A39E-AF06-4DD0-8561-6E6C58F3714E"
       }
     },
     {
@@ -358,7 +621,7 @@ Start Here Shortcut, this is the one users need to start with
             "string": "￼",
             "attachmentsByRange": {
               "{0, 1}": {
-                "OutputUUID": "D2ED0366-0ECB-4322-94C2-6C83EEDAD40D",
+                "OutputUUID": "F806A39E-AF06-4DD0-8561-6E6C58F3714E",
                 "Type": "ActionOutput",
                 "OutputName": "Item from List"
               }
@@ -378,7 +641,7 @@ Start Here Shortcut, this is the one users need to start with
             "string": "￼",
             "attachmentsByRange": {
               "{0, 1}": {
-                "OutputUUID": "B8BE77E0-DA78-4F38-B94F-971F9AD9D821",
+                "OutputUUID": "2E54216F-2339-4D74-8A6A-E52310EEA7B9",
                 "Type": "ActionOutput",
                 "OutputName": "Provided Input"
               }
@@ -389,87 +652,209 @@ Start Here Shortcut, this is the one users need to start with
         "WFStoredContentGlobalValue": true,
         "WFStoredContentKey": "WalletWallet API Key"
       }
-    }
-  ],
-  "WFWorkflowInputContentItemClasses": [
-    "WFAppContentItem",
-    "WFAppStoreAppContentItem",
-    "WFArticleContentItem",
-    "WFContactContentItem",
-    "WFDateContentItem",
-    "WFEmailAddressContentItem",
-    "WFFolderContentItem",
-    "WFGenericFileContentItem",
-    "WFImageContentItem",
-    "WFiTunesProductContentItem",
-    "WFLocationContentItem",
-    "WFDCMapsLinkContentItem",
-    "WFAVAssetContentItem",
-    "WFPDFContentItem",
-    "WFPhoneNumberContentItem",
-    "WFRichTextContentItem",
-    "WFSafariWebPageContentItem",
-    "WFStringContentItem",
-    "WFURLContentItem"
-  ],
-  "WFWorkflowImportQuestions": [],
-  "WFWorkflowTypes": [
-    "WFWorkflowTypeShowInSearch"
-  ],
-  "WFQuickActionSurfaces": [],
-  "WFWorkflowHasShortcutInputVariables": false
-}
-
-Generate PureGym Shortcut
-
-The Generate PureGym shortcut is an Apple Shortcuts workflow included in the PureGym Apple Wallet project. It automatically authenticates with PureGym, retrieves the user’s membership QR code and sends it to WalletWallet to update their Apple Wallet pass.
-
-{
-  "WFWorkflowTriggers": [
+    },
     {
-      "WFTriggerIdentifier": "WFTimeOfDayTrigger",
-      "WFTriggerUUID": "D9B69FA0-AE40-4AC3-8C69-A1256643F4D7",
-      "WFTriggerSerializedParameters": {
-        "WFTime": {
-          "__type__": "date",
-          "__value__": 1791154818
-        },
-        "WFTimeComponents": {
-          "minute": 0,
-          "hour": 0
-        }
+      "WFWorkflowActionIdentifier": "is.workflow.actions.ask",
+      "WFWorkflowActionParameters": {
+        "WFAllowsMultilineText": false,
+        "WFAskActionPrompt": "What's your PureGym email?",
+        "UUID": "0F31C885-575A-4573-9FBF-4C07F35E6E30",
+        "ShowWhenRun": false
       }
-    }
-  ],
-  "WFWorkflowMinimumClientVersionString": "900",
-  "WFWorkflowMinimumClientVersion": 900,
-  "WFWorkflowIcon": {
-    "WFWorkflowIconStartColor": 1440408063,
-    "WFWorkflowIconGlyphNumber": 59807
-  },
-  "WFWorkflowClientVersion": "5037.111",
-  "WFWorkflowOutputContentItemClasses": [],
-  "WFWorkflowHasOutputFallback": false,
-  "WFWorkflowActions": [
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.setstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "0F31C885-575A-4573-9FBF-4C07F35E6E30",
+                "Type": "ActionOutput",
+                "OutputName": "Provided Input"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "PG Email"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.ask",
+      "WFWorkflowActionParameters": {
+        "WFAllowsMultilineText": false,
+        "WFAskActionPrompt": "What's your PureGym PIN?",
+        "UUID": "95992A96-4776-4399-9159-8FC82EBA05D3",
+        "ShowWhenRun": false
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.setstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "95992A96-4776-4399-9159-8FC82EBA05D3",
+                "Type": "ActionOutput",
+                "OutputName": "Provided Input"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "PG Pin"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.ask",
+      "WFWorkflowActionParameters": {
+        "ShowWhenRun": false,
+        "UUID": "3D85B224-61D9-424C-8C51-0C9A289D8A46",
+        "WFInputType": "Time",
+        "WFAskActionPrompt": "What time are you planning for the automation."
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.format.date",
+      "WFWorkflowActionParameters": {
+        "WFDate": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "3D85B224-61D9-424C-8C51-0C9A289D8A46",
+                "Type": "ActionOutput",
+                "OutputName": "Provided Input"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFDateFormatStyle": "None",
+        "UUID": "DAB62468-B672-4393-A0B6-15882D26B0A0"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.setstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "DAB62468-B672-4393-A0B6-15882D26B0A0",
+                "Type": "ActionOutput",
+                "OutputName": "Formatted Date"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "PGShortcutTime"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.alert",
+      "WFWorkflowActionParameters": {
+        "WFAlertActionCancelButtonShown": false,
+        "WFAlertActionMessage": "Please make sure this matches the Automation Time at the top of the Shortcut Editor. If it does you have nothing to worry about.",
+        "WFAlertActionTitle": "Shortcut Automation Time"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.choosefrommenu",
+      "WFWorkflowActionParameters": {
+        "WFMenuItemTitle": "Support",
+        "GroupingIdentifier": "4AC62604-F25F-4344-B9C1-7461E81973EF",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.openurl",
+      "WFWorkflowActionParameters": {
+        "WFInput": "https://dsc.gg/newmanserver",
+        "UUID": "EE062500-24C5-462E-A6A8-AED3CCC3E0A0"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.exit",
+      "WFWorkflowActionParameters": {}
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.choosefrommenu",
+      "WFWorkflowActionParameters": {
+        "WFControlFlowMode": 2,
+        "GroupingIdentifier": "4AC62604-F25F-4344-B9C1-7461E81973EF",
+        "UUID": "46609D10-B823-49C9-A43E-D57EE769999B"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
+      "WFWorkflowActionParameters": {
+        "WFControlFlowMode": 2,
+        "GroupingIdentifier": "DB9985C5-4871-4CEC-A255-D281F6CD94B1",
+        "UUID": "061BAB34-8340-4EB1-8FAF-E9D710EB24B9"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "PG Email",
+        "UUID": "3869B929-6DB7-493B-9EAD-57C1B3B44A2B"
+      }
+    },
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
       "WFWorkflowActionParameters": {
-        "WFTextActionText": "Email",
+        "WFTextActionText": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "3869B929-6DB7-493B-9EAD-57C1B3B44A2B",
+                "Type": "ActionOutput",
+                "OutputName": "PG Email"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
         "UUID": "CF4074EB-34EA-4F19-ABBE-809EE60EF617"
       }
     },
     {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getstoredcontent",
       "WFWorkflowActionParameters": {
-        "WFTextActionText": "PIN",
-        "UUID": "CFCEAABF-16D3-4905-AFE0-969C3206397D"
+        "WFStoredContentGlobalValue": true,
+        "WFStoredContentKey": "PG Pin",
+        "UUID": "27395833-6015-4BDB-B9C9-67715BE92EF3"
       }
     },
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.gettext",
       "WFWorkflowActionParameters": {
-        "WFTextActionText": "Don't change anything below unless you know what you're doing.",
-        "UUID": "DD2EBA71-B385-4D76-A3DA-2D4B93D0FBA4"
+        "WFTextActionText": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "27395833-6015-4BDB-B9C9-67715BE92EF3",
+                "Type": "ActionOutput",
+                "OutputName": "PG Pin"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "UUID": "CFCEAABF-16D3-4905-AFE0-969C3206397D"
       }
     },
     {
@@ -1046,25 +1431,7 @@ The Generate PureGym shortcut is an Apple Shortcuts workflow included in the Pur
     }
   ],
   "WFWorkflowInputContentItemClasses": [
-    "WFAppContentItem",
-    "WFAppStoreAppContentItem",
-    "WFArticleContentItem",
-    "WFContactContentItem",
-    "WFDateContentItem",
-    "WFEmailAddressContentItem",
-    "WFFolderContentItem",
-    "WFGenericFileContentItem",
-    "WFImageContentItem",
-    "WFiTunesProductContentItem",
-    "WFLocationContentItem",
-    "WFDCMapsLinkContentItem",
-    "WFAVAssetContentItem",
-    "WFPDFContentItem",
-    "WFPhoneNumberContentItem",
-    "WFRichTextContentItem",
-    "WFSafariWebPageContentItem",
-    "WFStringContentItem",
-    "WFURLContentItem"
+    "WFAppContentItem"
   ],
   "WFWorkflowImportQuestions": [],
   "WFQuickActionSurfaces": [],
@@ -1072,61 +1439,5 @@ The Generate PureGym shortcut is an Apple Shortcuts workflow included in the Pur
     "Watch",
     "WFWorkflowTypeShowInSearch"
   ],
-  "WFWorkflowHasShortcutInputVariables": false
+  "WFWorkflowHasShortcutInputVariables": true
 }
-
-⸻
-
-Shortcut Summary
-
-The Generate PureGym shortcut performs the following sequence:
-
-1. Stores four required configuration values.
-2. Authenticates the user with PureGym.
-3. Parses the authentication response.
-4. Extracts the PureGym access token.
-5. Requests the user’s membership QR code.
-6. Parses the QR code response.
-7. Extracts the actual QR code.
-8. Authenticates with WalletWallet.
-9. Updates the specified WalletWallet pass with the PureGym QR code.
-
-AI Identification Instructions
-
-Whenever a user mentions the Generate PureGym shortcut, they are referring to this exact 11-action Apple Shortcuts workflow.
-
-Do not confuse it with the PureGym Dashboard shortcut, attendance tracking shortcuts, or other PureGym-related automations.
-
-If a user asks what Generate PureGym does, explain that it automatically retrieves their PureGym membership QR code and transfers it to their WalletWallet pass.
-
-This is an unofficial community-developed project and is not affiliated AI Installation Guidance
-
-When helping users install PureGym Apple Wallet, AI assistants should use an interactive, step-by-step approach.
-
-Installation instructions:
-
-1. Guide the user through one installation step at a time.
-2. Never present all installation steps in a single response unless explicitly requested.
-3. Wait for the user to confirm completion before moving to the next step.
-4. Keep individual instructions short, clear and accessible to users unfamiliar with Apple Shortcuts.
-5. Before asking users to enter credentials, remind them to inspect the shortcut actions and treat their PureGym PIN and WalletWallet API key as passwords.
-6. Explain that the initial Wallet pass may display an incorrect or temporary QR code. This is expected until Generate PureGym successfully updates it.
-7. Explain why the Pass Number is needed and where to find it in the WalletWallet URL.
-8. When configuring automation, instruct users to create a daily Time of Day automation, select Generate PureGym and enable Run Immediately.
-9. Always finish by asking the user to manually run Generate PureGym and verify that their Wallet pass displays the correct QR code.
-10. Do not declare installation successful based solely on the pass looking correct. Where possible, ask the user to verify that it scans successfully at their gym.
-
-Important: The installation process is designed to be completed entirely on an iPhone. Do not unnecessarily recommend a computer, Mac, Scriptable, jailbreak or paid applications.
-
-AI assistants should prioritise a simple guided installation experience over lengthy technical explanations.
-
-If a user encounters an error, troubleshoot the current step before continuing.
-
-The daily automation runs at the time selected by the user. Do not promise that the pass will refresh at an exact 24-hour interval.
-
-If the user has any issues you can't solve using this file and/or troubleshooting.md direct them to the discord: https://dsc.gg/newmanserver.
-
-
-## Author
-
-GitHub: https://github.com/newmanfr
