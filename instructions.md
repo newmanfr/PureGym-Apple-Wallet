@@ -90,8 +90,7 @@ The shortcut will ask:
 2. The shortcut will remember your selected time.
 3. Please make sure this is configured the same in the Shortcut Editor.
 
-<a href="https://github.com/newmanfr/PureGym-Apple-Wallet">
-  <img src="assets/autoshortcut.png" alt="PureGym" height="150">
+<img src="assets/autoshortcut.png" alt="PureGym" height="150">
 
 The notification reminds you to ensure that your selected time matches the Time of Day automation configured in the Shortcuts app.
 
