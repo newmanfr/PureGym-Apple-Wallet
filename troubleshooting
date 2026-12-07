@@ -1,724 +1,251 @@
-PureGym Apple Wallet Troubleshooting
+# PureGym Apple Wallet – Troubleshooting
 
-Having trouble getting your PureGym membership into Apple Wallet? This page covers common installation, setup, authentication, QR code, WalletWallet, Apple Shortcuts and GitHub issues.
+This page covers common problems when installing, configuring and using PureGym Apple Wallet.
 
-Project: PureGym Apple Wallet
+The project now uses **one Apple Shortcut**, which handles setup, QR code generation and support.
 
-Join the community: Discord
+## 1. Understanding the Shortcut
 
-Contents
+The PureGym Apple Wallet shortcut has three main options:
 
-* Before you begin
-* Installation problems
-* Understanding the two shortcuts
-* Global values and configuration
-* PureGym login and authentication errors
-* QR code generation problems
-* WalletWallet API problems
-* Apple Wallet problems
-* Automatic refresh problems
-* GitHub and README problems
-* Security and privacy
-* Frequently asked questions
-* Reporting a problem
+- **Generate QR Code** – Authenticates with PureGym, retrieves your membership QR code and updates your WalletWallet pass.
+- **Setup** – Configures your WalletWallet API key, creates your initial pass, saves your PureGym login details and records your planned automation time.
+- **Support** – Opens the community support Discord.
 
-⸻
+You should complete Setup before attempting to generate your actual PureGym QR code.
 
-1. Before you begin
+## 2. Setup Troubleshooting
 
-This project uses Apple Shortcuts to retrieve your PureGym membership QR code and update an Apple Wallet pass.
+When selecting Setup, the shortcut guides you through several prompts.
 
-The setup requires:
+### WalletWallet API Key
 
-* An iPhone with Apple Shortcuts.
-* A working PureGym membership and login.
-* The Start shortcut.
-* The Generate PureGym shortcut.
-* A WalletWallet account and API key.
-* Apple Wallet.
+The shortcut will:
 
-The project is designed to be used entirely from an iPhone without needing a computer, Mac, personally hosted server or paid automation application.
+1. Open the WalletWallet dashboard.
+2. Ask you to enter your WalletWallet API key.
+3. Create an initial WalletWallet pass.
+4. Open the newly created pass webpage.
+5. Extract and save your WalletWallet Pass Number.
+6. Save your API key for future use.
 
-How the system works
+**Problem: API key is incorrect**
 
-The process is split into several parts:
+- Check that you copied the correct API key from your WalletWallet dashboard.
+- Make sure you have copied the entire key.
+- Check that there are no additional spaces.
+- Ensure you are using the correct WalletWallet API key.
 
-1. The Start shortcut asks for your WalletWallet API key.
-2. Start creates your initial Apple Wallet pass.
-3. It extracts the WalletWallet Pass Number from the generated pass URL.
-4. It saves the API key and Pass Number as global values.
-5. The Generate PureGym shortcut uses those saved values and your PureGym login details.
-6. PureGym returns your current membership QR code.
-7. The shortcut sends that QR code to WalletWallet.
-8. WalletWallet updates the barcode on your existing pass.
-9. An iPhone automation can run Generate PureGym daily.
+**Problem: WalletWallet does not create a pass**
 
-The initial pass may display a temporary or incorrect QR code. This is expected. The correct membership QR code is added when Generate PureGym successfully completes.
+- Check your internet connection.
+- Check that your API key is valid.
+- Check whether WalletWallet's API is available.
+- Check whether your account has reached its API or free-tier limits.
 
-Important setup order
+**Problem: WalletWallet Pass Number not found**
 
-Always run Start before Generate PureGym when setting up for the first time.
+The shortcut extracts the Pass Number from the WalletWallet share URL.
 
-Start creates the pass and saves the information required by the other shortcut. Running Generate PureGym before this information exists can cause the update request to fail.
+Try the following:
+- Run Setup again.
+- Make sure the WalletWallet webpage opens successfully.
+- Check that the initial pass was created.
+- Make sure the pass number was saved successfully.
 
-⸻
+### PureGym Login Details
 
-2. Installation problems
+After creating the initial pass, Setup asks for:
 
-The shortcut link does not open
+1. Your PureGym account email address.
+2. Your PureGym membership PIN.
 
-If an iCloud Shortcut link does not open correctly:
+These details are saved automatically as global values in Apple Shortcuts.
 
-1. Open the link in Safari on your iPhone.
-2. Allow it to open Apple Shortcuts.
-3. Review the shortcut.
-4. Select Add Shortcut.
+**Problem: Email or PIN incorrect**
 
-If the link opens a webpage instead, make sure you are opening the actual iCloud Shortcut link rather than a GitHub file preview.
+You may receive a notification stating:
 
-The shortcut says it cannot be added
+"Your email or PIN is incorrect."
 
-Check that:
+This means PureGym rejected the authentication request.
 
-* You are using an iPhone or iPad with Apple Shortcuts.
-* The shortcut link is valid.
-* You are signed into iCloud.
-* Your iOS version supports the actions used by the shortcut.
+Check:
+- Your PureGym account email address.
+- Your membership PIN.
+- That you have entered the correct details.
 
-If Apple reports that the shortcut is unavailable, the link may have been removed or replaced. Check the project’s README for the latest installation links.
+If necessary, run Setup again to enter your details.
 
-The shortcut asks for permission
+**Important:** Your PureGym PIN is sensitive information. Treat it like a password.
 
-Apple Shortcuts may ask permission to:
+### Automation Time
 
-* Connect to websites.
-* Send network requests.
-* Access information supplied by the shortcut.
-* Open or add a Wallet pass.
+The final Setup prompt asks:
 
-Review the permissions and allow the actions required for the shortcut to work.
+"What time are you planning for the automation?"
 
-Before entering credentials, inspect the shortcut actions so you understand what information is being sent and where it is going.
+Select the time you intend to use for your daily automation.
 
-Do not allow permissions for unrelated actions that you do not recognise.
+The shortcut saves this time as a global value called `PGShortcutTime`.
 
-The shortcut is missing actions
+It then displays an alert asking you to make sure this matches the automation time configured in the Shortcuts app.
 
-If a shortcut appears incomplete:
+**Problem: Automation time does not match**
 
-1. Remove the incomplete copy.
-2. Return to the project README.
-3. Install the latest shortcut again.
-4. Check that all actions are present before running it.
+- Open the Shortcuts app.
+- Find your daily Time of Day automation.
+- Check its configured time.
+- Make sure it matches the time you entered during Setup.
 
-Do not manually delete actions unless you understand what they do.
+## 3. Generate QR Code Troubleshooting
 
-⸻
+Once Setup is complete, select Generate QR Code from the shortcut's menu.
 
-3. Understanding the two shortcuts
+The shortcut performs the following operations:
 
-The project uses two separate shortcuts. Each has a different purpose.
-
-Start
-
-The Start shortcut creates your initial WalletWallet pass.
-
-You should run this first when setting up the project for the first time.
-
-It performs the following tasks:
-
-1. Asks for your WalletWallet API key.
-2. Sends a request to WalletWallet to create a pass.
-3. Opens the generated pass URL.
-4. Extracts the Pass Number from the URL.
-5. Saves the Pass Number as a global value.
-6. Saves your API key as a global value.
-
-You should only need to run Start again if you intentionally want to create another pass or replace your existing setup.
-
-Running it repeatedly can create additional passes.
-
-Generate PureGym
-
-The Generate PureGym shortcut refreshes the QR code on your existing WalletWallet pass.
-
-It performs the following tasks:
-
-1. Reads your PureGym email and PIN from its Text actions.
-2. Retrieves your saved WalletWallet API key.
-3. Retrieves your saved WalletWallet Pass Number.
+1. Retrieves your saved PureGym email and PIN.
+2. Retrieves your WalletWallet API key.
+3. Retrieves your WalletWallet Pass Number.
 4. Authenticates with PureGym.
-5. Retrieves your current membership QR code.
+5. Retrieves your membership QR code.
 6. Sends the QR code to WalletWallet.
-7. Updates your existing pass.
+7. Updates your existing Apple Wallet pass.
 
-It is not intended to create a new pass every time it runs.
+### Your API Key Is Incorrect
 
-The two values you need to enter manually
+You may receive:
 
-Open Generate PureGym and locate the two Text actions near the beginning of the shortcut.
+"Your API key is incorrect."
 
-Text action	What to enter
-Email	Your PureGym login email
-PIN	Your PureGym login password or PIN
+This indicates that WalletWallet rejected the API key.
 
-Replace the placeholder text with your own details.
+Try:
+- Checking your saved API key.
+- Running Setup again.
+- Entering the correct API key from your WalletWallet dashboard.
 
-The WalletWallet API key and Pass Number are retrieved automatically from global values. You do not need to enter them manually into Generate PureGym.
+### Your Pass Number Is Incorrect
 
-Do not change the other actions unless you understand how the shortcut works.
+You may receive:
 
-⸻
+"Your Pass Number is incorrect."
 
-4. Global values and configuration
+This means WalletWallet could not find the pass associated with the saved Pass Number.
 
-The project uses Apple Shortcuts global values to share configuration between the two shortcuts.
+Try:
+- Running Setup again.
+- Allowing the shortcut to create a new pass.
+- Making sure the Pass Number is saved correctly.
 
-These values allow Start to save information that Generate PureGym can retrieve later.
+### Your Email or PIN Is Incorrect
 
-What are the global values?
+You may receive:
 
-Global value	Purpose
-WalletWallet API Key	Authorises requests to WalletWallet
-WalletWallet Pass Number	Identifies the existing pass to update
+"Your email or PIN is incorrect."
 
-Start creates and stores both values automatically.
+Check your saved PureGym login details and run Setup again if necessary.
 
-Generate PureGym retrieves them when it runs.
+### Your Pass Still Has a Placeholder QR Code
 
-The API key or Pass Number is missing
+This is expected immediately after Setup.
 
-If Generate PureGym cannot retrieve the required configuration:
+The initial pass is created with a temporary QR code. Your actual PureGym membership QR code is added when you successfully run Generate QR Code.
 
-1. Check that you have successfully run Start.
-2. Confirm that Start completed the pass creation process.
-3. Check that the API key was accepted.
-4. Confirm that the WalletWallet pass was created and its URL opened.
-5. Check that the global values have not been cleared or changed.
+To resolve this:
 
-If the values are missing, the original setup may not have completed successfully.
+1. Open Shortcuts.
+2. Run PureGym Apple Wallet.
+3. Select Generate QR Code.
+4. Wait for the shortcut to finish.
+5. Open Apple Wallet and check your pass.
 
-Do not enter arbitrary values into the global configuration actions.
+## 4. Apple Wallet Troubleshooting
 
-The global value is blank or contains the wrong information
+### My Pass Is Not Appearing in Apple Wallet
 
-If a global value contains blank or incorrect content, the shortcut may send an empty API key or use an incorrect Pass Number.
+During Setup, WalletWallet opens a webpage containing your newly created pass.
 
-Check the stored values and make sure:
+You must:
 
-* WalletWallet API Key contains your actual API key.
-* WalletWallet Pass Number contains the identifier extracted from your WalletWallet pass URL.
+1. Select Add to Wallet.
+2. Follow the instructions.
+3. Tap Add to confirm.
 
-The Pass Number is the part of the URL after:
+If you have already added the pass, check that you are looking in the correct Wallet account.
 
-https://pass.walletwallet.dev/p/
+### My Pass Is Showing the Wrong QR Code
 
-Do not include the rest of the URL.
+Run Generate QR Code to retrieve your actual PureGym membership QR code and update the pass.
 
-If you need to replace a value, make sure you are updating the correct global value rather than creating an unrelated stored value.
+### My Pass Is Not Updating
 
-Do I need to enter the API key every time?
+Check the following:
 
-No. You enter it when running Start.
+- Your internet connection.
+- Your saved WalletWallet API key.
+- Your saved WalletWallet Pass Number.
+- Your PureGym login details.
+- Whether WalletWallet's API is available.
 
-The shortcut stores it as a global value so that Generate PureGym and the daily automation can reuse it.
+Try running Generate QR Code manually to identify the problem.
 
-Do I need to enter the Pass Number manually?
+## 5. Automatic Updates
 
-No. Start extracts it from the WalletWallet share URL and stores it automatically.
+The shortcut is designed to work with an Apple Shortcuts Time of Day automation.
 
-I have changed my WalletWallet API key
+To configure it:
 
-If you replace or revoke your API key, the saved global value may no longer work.
-
-Update the WalletWallet API Key global value with the new key before running Generate PureGym again.
-
-Do not share the new key in a public GitHub issue or Discord message.
-
-⸻
-
-5. PureGym login and authentication errors
-
-The shortcut uses PureGym’s authentication endpoint:
-
-https://auth.puregym.com/connect/token
-
-It requests an access token using the login details supplied in the shortcut.
-
-Notification: Your email or PIN is incorrect.
-
-This notification means PureGym rejected the supplied login details.
-
-To fix it:
-
-1. Open Generate PureGym.
-2. Locate the Email Text action.
-3. Check that your PureGym email address is correct.
-4. Locate the PIN Text action.
-5. Check that your PureGym password or PIN is correct.
-6. Run the shortcut again.
-
-If you recently changed your PureGym password, update the Text action.
-
-You can also try logging into the official PureGym app or website to confirm that your details work.
-
-The shortcut returns an authentication error
-
-A failed authentication request may indicate:
-
-* Incorrect login details.
-* A temporary PureGym authentication issue.
-* A change to PureGym’s authentication requirements.
-* A request format that is no longer accepted.
-
-If your login works in the official PureGym app but the shortcut fails, the problem may be with the API request rather than your account.
-
-The access token is missing
-
-The shortcut expects the authentication response to contain an access_token.
-
-If the response does not contain that value, the next API request cannot authenticate.
-
-Check the authentication response before continuing to the QR code request.
-
-Do not assume that a successful HTTP request always means the expected token was returned.
-
-⸻
-
-6. QR code generation problems
-
-The shortcut requests the membership QR code from:
-
-https://capi.puregym.com/api/v2/member/qrcode
-
-The request uses the access token returned by the authentication step.
-
-The shortcut expects a response containing:
-
-QrCode
-
-The QR code is blank
-
-If the shortcut returns an empty QR code:
-
-* Check that the access token was retrieved correctly.
-* Check that the QR code request completed successfully.
-* Check that the response contains the QrCode dictionary value.
-* Check that the value is not being overwritten by another variable.
-
-The QR code should be treated as text data. Do not manually add spaces, line breaks or other characters to it.
-
-The QR code request fails
-
-If the authentication request succeeds but the QR code request fails, possible causes include:
-
-* The access token is invalid or expired.
-* PureGym has changed the endpoint.
-* PureGym has changed the response format.
-* The account is temporarily unable to retrieve the QR code.
-* The request is missing the correct Bearer token.
-
-If PureGym changes its API, the shortcut may need to be updated.
-
-The QR code changes but Wallet does not
-
-This usually means the PureGym part of the shortcut worked, but the WalletWallet update did not.
-
-Check the WalletWallet section below.
-
-⸻
-
-7. WalletWallet API problems
-
-WalletWallet is used to create and update the Apple Wallet pass.
-
-The shortcut sends an update request to:
-
-https://api.walletwallet.dev/api/passes/[WalletWallet Pass Number]
-
-The request uses your WalletWallet API key as a Bearer token.
-
-The update includes the PureGym QR code and barcode format, along with the pass display information.
-
-Notification: Your API key is incorrect.
-
-This notification means WalletWallet rejected the API key supplied by the shortcut.
-
-To fix it:
-
-1. Check that your API key is copied correctly.
-2. Make sure there are no extra spaces.
-3. Confirm that the key is still valid.
-4. Check that the WalletWallet API Key global value contains the correct key.
-5. Run Generate PureGym again.
-
-If you have replaced your API key, update the global value before trying again.
-
-Notification: Your Pass Number is incorrect.
-
-This notification means WalletWallet could not find the pass identified by the stored Pass Number.
-
-To fix it:
-
-1. Check the WalletWallet Pass Number global value.
-2. Compare it with the identifier in your WalletWallet pass URL.
-3. Make sure you copied only the Pass Number, not the entire URL.
-4. Confirm that the pass still exists in your WalletWallet account.
-
-The Pass Number is not the same as your PureGym membership number or WalletWallet API key.
-
-The pass updates but the QR code does not
-
-Check the JSON body sent to WalletWallet.
-
-The barcodeValue should contain the QR code returned by PureGym.
-
-The barcodeFormat should be:
-
-QR
-
-The pass title should be:
-
-PureGym
-
-If the shortcut sends the wrong variable, WalletWallet may update the pass with an incorrect or empty barcode.
-
-WalletWallet reports that a title or field is required
-
-If you receive an error similar to:
-
-At least one of title, primaryFields, or logoText is required
-
-the pass update is missing required display information.
-
-Make sure the request includes a valid title or the required display information.
-
-If the API has changed its validation rules, check the current WalletWallet documentation.
-
-WalletWallet updates are delayed
-
-A successful API response does not necessarily mean the pass will visibly change immediately.
-
-If the pass appears unchanged:
-
-1. Wait briefly.
-2. Open Wallet and check the pass again.
-3. Confirm the update request used the correct Pass Number.
-4. Check whether your WalletWallet plan supports the update method being used.
-
-WalletWallet’s available features and API limits may change over time.
-
-⸻
-
-8. Apple Wallet problems
-
-The pass will not add to Apple Wallet
-
-If the pass is generated but does not open in Wallet:
-
-* Check that the pass was downloaded correctly.
-* Make sure the file is a valid Apple Wallet pass.
-* Try opening the pass from Safari or the Files app.
-* Check that the pass was generated by the intended shortcut.
-
-A pass file normally uses the .pkpass extension.
-
-The initial pass has an incorrect QR code
-
-This is expected.
-
-When Start creates the initial pass, it uses a temporary placeholder barcode value.
-
-The correct PureGym QR code is added when you successfully run Generate PureGym.
-
-Do not assume that the initial placeholder means the setup has failed.
-
-The pass appears but has no barcode
-
-Check that the pass contains a barcode and that the barcode value was supplied correctly.
-
-If the pass was created before the QR code was retrieved, run Generate PureGym to update it.
-
-The pass is duplicated
-
-If you accidentally run Start multiple times, you may create multiple passes.
-
-Remove the unwanted pass from Apple Wallet and keep the pass whose Pass Number is configured in your global values.
-
-Do not create a new pass every time you want to refresh the QR code.
-
-The pass displays an old QR code
-
-Run Generate PureGym manually.
-
-If the QR code updates successfully, check your automation settings.
-
-If it does not update, check the PureGym authentication and WalletWallet request separately.
-
-⸻
-
-9. Automatic refresh problems
-
-The project can use an iPhone automation to run Generate PureGym daily.
-
-The automation runs at the time selected when you configure it. It should not be assumed to run at an exact 24-hour interval.
-
-How to configure the daily automation
-
-1. Open Apple Shortcuts.
-2. Select Automation.
+1. Open the Shortcuts app.
+2. Open Automation.
 3. Create a new Time of Day automation.
-4. Choose the time you want the refresh to run.
-5. Set the repeat option to Daily.
-6. Select Generate PureGym as the shortcut to run.
-7. Enable Run Immediately.
-8. Save the automation.
+4. Select your preferred daily time.
+5. Select the PureGym Apple Wallet shortcut.
+6. Configure it to run automatically using Run Immediately.
 
-The automation should run Generate PureGym, not Start.
+**Important:** The automation should use the same time you entered during Setup.
 
-The automation does not run
+The shortcut stores your selected time in `PGShortcutTime` to help check that the configured automation time matches.
 
-Open Shortcuts and check:
+The pass refreshes when the automation successfully runs. It is not guaranteed to update at an exact 24-hour interval.
 
-1. Go to Automation.
-2. Open the PureGym automation.
-3. Confirm that it is enabled.
-4. Confirm that it runs Generate PureGym.
-5. Confirm that the repeat option is set to Daily.
-6. Check that Run Immediately is enabled.
+## 6. Error Reference
 
-The automation runs but the pass does not update
+| Error / Problem | What it means | What to do |
+|---|---|---|
+| Your email or PIN is incorrect | PureGym rejected your login details | Check your email and PIN |
+| Your API key is incorrect | WalletWallet rejected your API key | Check your WalletWallet API key |
+| Your Pass Number is incorrect | WalletWallet could not find your pass | Run Setup again |
+| WalletWallet Pass Number not found | The pass number could not be extracted or saved | Complete Setup again |
+| Placeholder QR code | The actual membership QR has not been uploaded yet | Run Generate QR Code |
+| Pass does not update | The update request did not complete successfully | Check credentials, Pass Number and internet connection |
+| Automation does not run | The scheduled automation is not executing | Check your Time of Day automation settings |
+| Automation time mismatch | The saved Setup time differs from the configured automation time | Make both times match |
 
-If the automation runs but the pass remains unchanged:
+## 7. Security and Privacy
 
-* Check the WalletWallet API key global value.
-* Check the WalletWallet Pass Number global value.
-* Check the PureGym login details in the Text actions.
-* Run Generate PureGym manually to see whether it produces an error.
+The shortcut stores the following information as global values in Apple Shortcuts:
 
-An automation can run without successfully completing every action inside the shortcut.
+- `WalletWallet API Key`
+- `WalletWallet Pass Number`
+- `PG Email`
+- `PG Pin`
+- `PGShortcutTime`
 
-The QR code is not refreshed every day
+These values allow the shortcut to run without repeatedly asking for your login details.
 
-The refresh depends on the automation being enabled and the shortcut completing successfully.
+**Security recommendations:**
+- Treat your PureGym PIN and WalletWallet API key like passwords.
+- Do not share screenshots containing your credentials.
+- Only enter your API key into the intended WalletWallet setup prompt.
+- Inspect shortcut actions before entering sensitive information.
 
-If the iPhone is unavailable, the automation is disabled or an API request fails, the pass may not update as scheduled.
+## 8. Still Having Problems?
 
-Should I run the shortcut manually?
+If you cannot resolve your issue using this guide, join the community Discord for assistance:
 
-Yes. Running Generate PureGym manually is the best way to test whether the problem is with the shortcut itself or the automation.
+https://dsc.gg/newmanserver
 
-If manual refresh works but automatic refresh does not, focus on the automation settings.
+This is an unofficial community-developed project and is not affiliated with or endorsed by PureGym.
 
-After setting up the automation, manually run Generate PureGym and check that your Wallet pass displays the correct QR code.
-
-Where possible, verify that the QR code scans successfully at your gym.
-
-⸻
-
-10. GitHub and README problems
-
-I accidentally created a file called assets
-
-GitHub treats a file named assets differently from a folder named assets.
-
-If you created a file by using Add file → Create new file and typed only:
-
-assets
-
-you created a file, not a folder.
-
-To create a folder, add a file using a path such as:
-
-assets/.gitkeep
-
-GitHub does not track empty folders, so a folder must contain at least one file to appear in the repository.
-
-I renamed the file but it still will not delete
-
-Renaming a file is not the same as deleting it.
-
-If you renamed assets to assets.txt, the file still exists under its new name.
-
-To delete it:
-
-1. Open the file.
-2. Select Delete file.
-3. Commit the deletion to the branch where the file exists.
-
-If GitHub refuses to delete it, check that:
-
-* You are on the correct branch.
-* You have permission to edit the repository.
-* The branch is not protected.
-* GitHub is not showing a temporary error.
-
-The Delete file button is missing
-
-Try opening the file directly and looking for the delete option in the file menu.
-
-If the web interface continues to fail, use GitHub Desktop or a local Git checkout to remove the file.
-
-For example, if the file is named assets.txt:
-
-git rm assets.txt
-git commit -m "Remove accidental assets file"
-git push
-
-If the file is still named assets:
-
-git rm assets
-git commit -m "Remove accidental assets file"
-git push
-
-Only run the command for the actual filename.
-
-How do I create the assets folder correctly?
-
-Create the folder by adding a file inside it.
-
-For example:
-
-assets/puregym.png
-
-and:
-
-assets/apple-wallet.png
-
-You can also create assets/.gitkeep first, then upload the two PNG files into the folder.
-
-How do I display both logos in the README?
-
-Once the files exist in the assets folder, use:
-
-<a href="https://github.com/newmanfr/PureGym-Apple-Wallet">
-  <img src="assets/puregym.png" alt="PureGym" height="50">
-  <img src="assets/apple-wallet.png" alt="Apple Wallet" height="50">
-</a>
-
-Both logos will be clickable and will link to the project.
-
-The logos do not appear
-
-Check that:
-
-* The files are committed to the repository.
-* The filenames match exactly.
-* The folder is named assets.
-* The image extensions are .png.
-* The README is using the correct relative path.
-
-GitHub filenames are case-sensitive.
-
-For example, PureGym.png and puregym.png are different filenames.
-
-⸻
-
-11. Security and privacy
-
-This project uses your PureGym login details and WalletWallet API key.
-
-Keep these values private.
-
-Do not:
-
-* Upload your PureGym password or PIN to GitHub.
-* Commit your WalletWallet API key to a public repository.
-* Share screenshots showing your credentials.
-* Post your complete QR code in public.
-* Share your access token in a support request.
-
-Before running a downloaded shortcut, inspect its actions and check that requests are being sent to the expected services.
-
-If you accidentally publish an API key or password, revoke or change it as soon as possible.
-
-Removing a secret from a GitHub file does not necessarily remove it from the repository’s history.
-
-⸻
-
-12. Frequently asked questions
-
-Do I need a computer?
-
-No. The project is designed to be set up and used entirely from an iPhone.
-
-Do I need to host my own server?
-
-No personal server is required for the workflow described in this project. WalletWallet handles the pass service.
-
-Does the QR code refresh automatically?
-
-It can refresh automatically when the daily iPhone automation is enabled and the shortcut completes successfully.
-
-Do I need to create a new pass every day?
-
-No. Start creates the initial pass. Generate PureGym updates the existing pass.
-
-Which shortcut should I run first?
-
-Run Start first. It creates your WalletWallet pass and stores the API key and Pass Number as global values.
-
-After that, configure your PureGym email and PIN in Generate PureGym and run it.
-
-Do I need to enter my API key into Generate PureGym?
-
-No. Start saves the API key as a global value. Generate PureGym retrieves it automatically.
-
-Do I need to enter my Pass Number manually?
-
-No. Start extracts the Pass Number from the WalletWallet pass URL and stores it automatically.
-
-Why does the shortcut use global values?
-
-Global values allow Start to save the WalletWallet API key and Pass Number so that Generate PureGym and the daily automation can reuse them.
-
-Why does the initial pass have an incorrect QR code?
-
-The initial pass uses a temporary placeholder barcode. Generate PureGym replaces it with your actual membership QR code.
-
-Why does the shortcut use an API key?
-
-The API key authorises the shortcut to create and update your WalletWallet pass.
-
-Can PureGym break the shortcut?
-
-Yes. If PureGym changes its authentication process, API endpoints or QR code response format, the shortcut may need to be updated.
-
-Can WalletWallet break the shortcut?
-
-Yes. Changes to WalletWallet’s API, request format or account restrictions may require changes to the shortcut.
-
-Is this an official PureGym or Apple project?
-
-No. This is an independent community project. It is not affiliated with PureGym or Apple.
-
-⸻
-
-13. Reporting a problem
-
-If you still cannot get the project working, report the issue with the following information:
-
-* Which shortcut you were running.
-* Which action failed.
-* The exact error notification or message.
-* Whether the Start shortcut completed successfully.
-* Whether the API key and Pass Number were saved.
-* Whether the QR code was retrieved successfully.
-* Whether WalletWallet received the update request.
-* Whether manual refresh works.
-* Whether automatic refresh works.
-
-Do not include your password, PIN, API key, access token or full QR code.
-
-If the issue is related to a change in PureGym or WalletWallet, include the date when the problem first appeared.
-
-If you cannot resolve the issue, ask for help in the Discord community.
-
-⸻
-
-Project links
-
-* GitHub repository
-* Join the Discord community
-
-If you find a solution to a problem that is not listed here, consider contributing it so other users can troubleshoot the same issue.
+WalletWallet pricing, API availability and free-tier limits may change. Check https://www.walletwallet.dev for current information.
