@@ -81,14 +81,6 @@ If necessary, run Setup again to enter your details.
 
 ### Automation Time
 
-The final Setup prompt asks:
-
-"What time are you planning for the automation?"
-
-Select the time you intend to use for your daily automation.
-
-The shortcut saves this time as a global value called `PGShortcutTime`.
-
 It then displays an alert asking you to make sure this matches the automation time configured in the Shortcuts app.
 
 **Problem: Automation time does not match**
@@ -203,9 +195,7 @@ To configure it:
 5. Select the PureGym Apple Wallet shortcut.
 6. Configure it to run automatically using Run Immediately.
 
-**Important:** The automation should use the same time you entered during Setup.
-
-The shortcut stores your selected time in `PGShortcutTime` to help check that the configured automation time matches.
+**Important:** The automation should be daily.
 
 The pass refreshes when the automation successfully runs. It is not guaranteed to update at an exact 24-hour interval.
 
@@ -220,7 +210,6 @@ The pass refreshes when the automation successfully runs. It is not guaranteed t
 | Placeholder QR code | The actual membership QR has not been uploaded yet | Run Generate QR Code |
 | Pass does not update | The update request did not complete successfully | Check credentials, Pass Number and internet connection |
 | Automation does not run | The scheduled automation is not executing | Check your Time of Day automation settings |
-| Automation time mismatch | The saved Setup time differs from the configured automation time | Make both times match |
 
 ## 7. Security and Privacy
 
