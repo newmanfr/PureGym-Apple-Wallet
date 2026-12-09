@@ -229,8 +229,8 @@ The shortcut structure is:
       "WFTriggerUUID": "D9B69FA0-AE40-4AC3-8C69-A1256643F4D7"
     }
   ],
-  "WFWorkflowMinimumClientVersionString": "3010",
-  "WFWorkflowMinimumClientVersion": 3010,
+  "WFWorkflowMinimumClientVersionString": "3216",
+  "WFWorkflowMinimumClientVersion": 3216,
   "WFWorkflowIcon": {
     "WFWorkflowIconStartColor": 1440408063,
     "WFWorkflowIconGlyphNumber": 59807
@@ -240,93 +240,33 @@ The shortcut structure is:
   "WFWorkflowHasOutputFallback": false,
   "WFWorkflowActions": [
     {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.getstoredcontent",
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getcurrentapp",
       "WFWorkflowActionParameters": {
-        "WFStoredContentGlobalValue": true,
-        "WFStoredContentKey": "PGShortcutTime",
-        "UUID": "BEADBFE5-D8F1-4E06-9768-3AC44916C4C6"
-      }
-    },
-    {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.date",
-      "WFWorkflowActionParameters": {
-        "UUID": "858FD6C5-14FC-4BE6-8B27-2B25BB3C637F"
-      }
-    },
-    {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.format.date",
-      "WFWorkflowActionParameters": {
-        "WFDateFormatStyle": "None",
-        "WFTimeFormatStyle": "Short",
-        "UUID": "89255350-BEA8-41E2-8164-9B7D6E9D8FDB",
-        "WFDate": {
-          "Value": {
-            "string": "￼",
-            "attachmentsByRange": {
-              "{0, 1}": {
-                "OutputUUID": "858FD6C5-14FC-4BE6-8B27-2B25BB3C637F",
-                "Type": "ActionOutput",
-                "OutputName": "Date"
-              }
-            }
-          },
-          "WFSerializationType": "WFTextTokenString"
-        }
+        "UUID": "3538CDE8-79CE-4FCA-9201-AB6CBC9D3001"
       }
     },
     {
       "WFWorkflowActionIdentifier": "is.workflow.actions.conditional",
       "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Type": "Variable",
+          "Variable": {
+            "Value": {
+              "OutputUUID": "3538CDE8-79CE-4FCA-9201-AB6CBC9D3001",
+              "Type": "ActionOutput",
+              "OutputName": "Current App"
+            },
+            "WFSerializationType": "WFTextTokenAttachment"
+          }
+        },
+        "WFApp": {
+          "BundleIdentifier": "com.apple.shortcuts",
+          "Name": "Shortcuts",
+          "TeamIdentifier": "0000000000"
+        },
         "WFControlFlowMode": 0,
         "GroupingIdentifier": "DB9985C5-4871-4CEC-A255-D281F6CD94B1",
-        "WFConditions": {
-          "Value": {
-            "WFActionParameterFilterPrefix": 1,
-            "WFContentPredicateBoundedDate": false,
-            "WFActionParameterFilterTemplates": [
-              {
-                "WFCondition": 5,
-                "WFConditionalActionString": {
-                  "Value": {
-                    "string": "￼",
-                    "attachmentsByRange": {
-                      "{0, 1}": {
-                        "OutputUUID": "BEADBFE5-D8F1-4E06-9768-3AC44916C4C6",
-                        "Type": "ActionOutput",
-                        "OutputName": "PGShortcutTime"
-                      }
-                    }
-                  },
-                  "WFSerializationType": "WFTextTokenString"
-                },
-                "WFInput": {
-                  "Type": "Variable",
-                  "Variable": {
-                    "Value": {
-                      "OutputUUID": "89255350-BEA8-41E2-8164-9B7D6E9D8FDB",
-                      "Type": "ActionOutput",
-                      "OutputName": "Formatted Date"
-                    },
-                    "WFSerializationType": "WFTextTokenAttachment"
-                  }
-                }
-              },
-              {
-                "WFCondition": 101,
-                "WFInput": {
-                  "Type": "Variable",
-                  "Variable": {
-                    "Value": {
-                      "Type": "ExtensionInput"
-                    },
-                    "WFSerializationType": "WFTextTokenAttachment"
-                  }
-                }
-              }
-            ]
-          },
-          "WFSerializationType": "WFContentPredicateTableTemplate"
-        }
+        "WFCondition": 4
       }
     },
     {
@@ -337,6 +277,7 @@ The shortcut structure is:
         "WFMenuItems": [
           "Generate QR Code",
           "Setup",
+          "Add to Apple Wallet",
           "Support"
         ],
         "GroupingIdentifier": "4AC62604-F25F-4344-B9C1-7461E81973EF"
@@ -563,6 +504,25 @@ The shortcut structure is:
       }
     },
     {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.setstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFInput": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "72022B3A-DF93-429B-AE88-2DB60190886C",
+                "Type": "ActionOutput",
+                "OutputName": "Dictionary Value"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        },
+        "WFStoredContentKey": "PGshareUrl"
+      }
+    },
+    {
       "WFWorkflowActionIdentifier": "is.workflow.actions.showwebpage",
       "WFWorkflowActionParameters": {
         "WFURL": {
@@ -712,60 +672,44 @@ The shortcut structure is:
       }
     },
     {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.ask",
-      "WFWorkflowActionParameters": {
-        "ShowWhenRun": false,
-        "UUID": "3D85B224-61D9-424C-8C51-0C9A289D8A46",
-        "WFInputType": "Time",
-        "WFAskActionPrompt": "What time are you planning for the automation."
-      }
-    },
-    {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.format.date",
-      "WFWorkflowActionParameters": {
-        "WFDate": {
-          "Value": {
-            "string": "￼",
-            "attachmentsByRange": {
-              "{0, 1}": {
-                "OutputUUID": "3D85B224-61D9-424C-8C51-0C9A289D8A46",
-                "Type": "ActionOutput",
-                "OutputName": "Provided Input"
-              }
-            }
-          },
-          "WFSerializationType": "WFTextTokenString"
-        },
-        "WFDateFormatStyle": "None",
-        "UUID": "DAB62468-B672-4393-A0B6-15882D26B0A0"
-      }
-    },
-    {
-      "WFWorkflowActionIdentifier": "is.workflow.actions.setstoredcontent",
-      "WFWorkflowActionParameters": {
-        "WFInput": {
-          "Value": {
-            "string": "￼",
-            "attachmentsByRange": {
-              "{0, 1}": {
-                "OutputUUID": "DAB62468-B672-4393-A0B6-15882D26B0A0",
-                "Type": "ActionOutput",
-                "OutputName": "Formatted Date"
-              }
-            }
-          },
-          "WFSerializationType": "WFTextTokenString"
-        },
-        "WFStoredContentGlobalValue": true,
-        "WFStoredContentKey": "PGShortcutTime"
-      }
-    },
-    {
       "WFWorkflowActionIdentifier": "is.workflow.actions.alert",
       "WFWorkflowActionParameters": {
         "WFAlertActionCancelButtonShown": false,
-        "WFAlertActionMessage": "Please make sure this matches the Automation Time at the top of the Shortcut Editor. If it does you have nothing to worry about.",
+        "WFAlertActionMessage": "Setup done! \nPlease make sure to turn on automation at the top of the Shortcut Editor.\n\nSet it to be daily.",
         "WFAlertActionTitle": "Shortcut Automation Time"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.choosefrommenu",
+      "WFWorkflowActionParameters": {
+        "WFMenuItemTitle": "Add to Apple Wallet",
+        "GroupingIdentifier": "4AC62604-F25F-4344-B9C1-7461E81973EF",
+        "WFControlFlowMode": 1
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.getstoredcontent",
+      "WFWorkflowActionParameters": {
+        "WFStoredContentKey": "PGshareUrl",
+        "UUID": "3FE1D5D8-C6B9-419C-9AAD-280B4EBF634C"
+      }
+    },
+    {
+      "WFWorkflowActionIdentifier": "is.workflow.actions.showwebpage",
+      "WFWorkflowActionParameters": {
+        "WFURL": {
+          "Value": {
+            "string": "￼",
+            "attachmentsByRange": {
+              "{0, 1}": {
+                "OutputUUID": "3FE1D5D8-C6B9-419C-9AAD-280B4EBF634C",
+                "Type": "ActionOutput",
+                "OutputName": "PGshareUrl"
+              }
+            }
+          },
+          "WFSerializationType": "WFTextTokenString"
+        }
       }
     },
     {
@@ -1439,5 +1383,5 @@ The shortcut structure is:
     "Watch",
     "WFWorkflowTypeShowInSearch"
   ],
-  "WFWorkflowHasShortcutInputVariables": true
+  "WFWorkflowHasShortcutInputVariables": false
 }
