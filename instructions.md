@@ -14,7 +14,7 @@ Follow these steps in order. The entire setup is completed using one Apple Short
 
 First, install the PureGym Apple Wallet shortcut:
 
-**PureGym Apple Wallet:** https://www.icloud.com/shortcuts/8b3864f410754cb3a98e565b417fe729
+**PureGym Apple Wallet:** https://www.icloud.com/shortcuts/622c9be5b4f84264bf27a2f3d3f44e2b
 
 You should now have the PureGym Apple Wallet shortcut in your Shortcuts app.
 
@@ -86,9 +86,9 @@ The shortcut will ask:
 
 **"What time are you planning for the automation?"**
 
-1. Select the time you want your PureGym QR code to refresh each day.
-2. The shortcut will remember your selected time.
-3. Please make sure this is configured the same in the Shortcut Editor.
+1. After this you will be done.
+2.Please configure your automation in the Shortcut Editor.
+3. Set it to run daily.
 
 <img src="assets/autoshortcut.png" alt="PureGym" height="150">
 
