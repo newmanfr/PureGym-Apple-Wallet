@@ -14,7 +14,7 @@ Follow these steps in order. The entire setup is completed using one Apple Short
 
 First, install the PureGym Apple Wallet shortcut:
 
-**PureGym Apple Wallet:** https://www.icloud.com/shortcuts/0bd5fa0709644788aaa8242933af56b1
+**PureGym Apple Wallet:** https://www.icloud.com/shortcuts/1f80cab4a9704d3594a862c6ca612827
 
 You should now have the PureGym Apple Wallet shortcut in your Shortcuts app.
 
