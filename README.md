@@ -11,7 +11,7 @@
 **PureGym-Apple-Wallet
 Create a Wallet Pass on iPhone**
 
-YES I AM AWARE PUREGYM CHANGED QR CODE ON THE APP, IM GOING TO THE GYM IN 2 MINUTES WILL CONFIRM IF IT WORKS
+Works after PureGym App update 20/12/26
 
 
 Quick disclaimer: Right now only the UK 🇬🇧 is confirmed to work. If your region works with this please let me know. 
