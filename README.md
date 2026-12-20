@@ -11,7 +11,8 @@
 **PureGym-Apple-Wallet
 Create a Wallet Pass on iPhone**
 
-Works after PureGym App update 20/12/26
+Status: Working 🟢
+I currently go 6 days a week will update as soon as it stops working.
 
 
 Quick disclaimer: Right now only the UK 🇬🇧 is confirmed to work. If your region works with this please let me know. 
