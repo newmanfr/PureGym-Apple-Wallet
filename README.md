@@ -11,12 +11,11 @@
 **PureGym-Apple-Wallet
 Create a Wallet Pass on iPhone**
 
-Status: Working 🟢
-I currently go 6 days a week will update as soon as it stops working.
-
-
 Quick disclaimer: Right now only the UK 🇬🇧 is confirmed to work. If your region works with this please let me know. 
 
 [![Join Discord](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://dsc.gg/newmanserver)
 
 To get started go to [instructions.](https://github.com/newmanfr/PureGym-Apple-Wallet/blob/main/instructions.md)
+
+⚠️⚠️ The only place you should be downloading this Shortcut is from newmanfr/PureGym-Apple-Wallet.
+      If you are posting about my shortcut please link this github directly as I delete old links.
