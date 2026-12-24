@@ -3,35 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#202020">
-<meta name="description" content="Add your PureGym membership QR code to Apple Wallet using one unofficial iPhone Shortcut.">
-<title>PureGym Apple Wallet</title>
+<meta name="theme-color" content="#090d10">
+<meta name="description" content="Add your PureGym membership QR code to Apple Wallet with one unofficial iPhone Shortcut.">
+<title>PureGym Wallet — Your membership, in Wallet</title>
 <style>
-:root{color-scheme:dark;--bg:#202020;--teal:#079da3;--text:#f7f7f7;--muted:#bdbdbd;--line:#414141}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.page{width:min(900px,calc(100% - 36px));margin:auto}header{display:flex;justify-content:center;padding:76px 0 0}.brand{display:flex;align-items:center;justify-content:center;gap:18px}.brand img{height:74px;width:auto;max-width:46%;object-fit:contain}
-.hero{text-align:center;padding:112px 0 82px}.download{display:inline-flex;align-items:center;justify-content:center;min-width:330px;min-height:104px;padding:18px 42px;border-radius:999px;background:var(--teal);color:white;text-decoration:none;font-size:clamp(25px,4vw,34px);font-weight:750;line-height:1.18;transition:background .2s,transform .2s}.download:hover{background:#08b0b5;transform:translateY(-2px)}.download:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}.download[aria-disabled=true]{opacity:.7;cursor:wait}.status{min-height:26px;margin:14px 0 0;color:var(--muted);font-size:14px}
-main{width:min(680px,100%);margin:auto}section{padding:28px 0;border-top:1px solid var(--line)}h1{margin:0 0 12px;text-align:center;font-size:clamp(28px,5vw,38px);line-height:1.2}h2{margin:0 0 12px;font-size:22px}p{margin:0 0 12px;color:var(--muted)}.intro{max-width:610px;margin:18px auto 0;text-align:center}
-.steps{display:grid;gap:18px;margin-top:20px}.step{display:grid;grid-template-columns:38px 1fr;gap:14px}.number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);font-weight:700}.step strong{display:block;margin-bottom:3px}.step p{margin:0}.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}.links a{color:#50d1d2;text-underline-offset:4px}.notice{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#292929}.notice p:last-child{margin:0}footer{padding:30px 0 46px;text-align:center;color:#929292;font-size:13px}
-@media(max-width:560px){header{padding-top:54px}.brand{gap:10px}.brand img{height:auto;max-height:54px}.hero{padding:86px 0 64px}.download{min-width:min(310px,100%);min-height:88px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+:root{color-scheme:dark;--bg:#090d10;--surface:#10171b;--surface2:#141e22;--text:#f4f7f7;--muted:#9aa9ad;--teal:#08b8b4;--teal2:#74e1d9;--line:rgba(210,239,238,.11);--width:1120px}
+*{box-sizing:border-box}
+html{scroll-behaviour:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,rgba(0,174,168,.17),transparent 42%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(var(--width),calc(100% - 48px));margin:auto}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.03em}
+.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#11c6bd,#087e83);color:#031112;font-size:18px;font-weight:900}
+.nav-links{display:flex;align-items:center;gap:30px;color:var(--muted);font-size:14px}
+.nav-links a{text-decoration:none;transition:color .2s}.nav-links a:hover{color:var(--text)}
+.nav-links .github{padding:9px 15px;border:1px solid var(--line);border-radius:999px;color:var(--text)}
+.hero{min-height:620px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:56px;padding:86px 0 96px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--teal2);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:1px;background:var(--teal)}
+h1{max-width:640px;margin:22px 0 20px;font-size:clamp(46px,6.4vw,76px);line-height:1.02;letter-spacing:-.065em;font-weight:750}
+h1 span{color:var(--teal2)}
+.lead{max-width:530px;color:var(--muted);font-size:18px;line-height:1.75;margin:0 0 32px}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.download{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 25px;border-radius:999px;background:linear-gradient(105deg,#0bc5bd,#079b9b);color:#031415;text-decoration:none;font-weight:750;box-shadow:0 10px 36px rgba(0,184,177,.18);transition:transform .2s,box-shadow .2s,filter .2s}
+.download:hover{transform:translateY(-2px);box-shadow:0 14px 42px rgba(0,184,177,.27);filter:brightness(1.06)}
+.download[aria-disabled=true]{opacity:.65;cursor:wait}
+.text-link{color:var(--muted);font-size:14px;text-decoration:none}.text-link:hover{color:var(--text)}
+.status{min-height:22px;margin:13px 0 0 4px;color:#829398;font-size:12px}
+.visual{position:relative;min-height:390px;display:grid;place-items:center}
+.visual:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(0,183,177,.16);filter:blur(75px)}
+.logo-panel{position:relative;width:min(100%,430px);min-height:280px;padding:42px 34px;border:1px solid rgba(190,240,236,.14);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));box-shadow:0 30px 100px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;backdrop-filter:blur(14px)}
+.logos{width:100%;display:flex;align-items:center;justify-content:center;gap:28px}
+.logos img{display:block;width:43%;height:92px;object-fit:contain;object-position:center;background:transparent;mix-blend-mode:normal}
+.logo-divider{height:42px;width:1px;background:var(--line)}
+.pill-note{padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:#b6c5c7;font-size:12px;letter-spacing:.02em}
+.section{padding:92px 0;border-top:1px solid var(--line)}
+.section-head{max-width:650px;margin-bottom:42px}
+.kicker{color:var(--teal2);font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-.045em;margin:12px 0}
+.section-head p,.feature p,.step p{color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{min-height:205px;padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.feature-icon{width:38px;height:38px;display:grid;place-items:center;margin-bottom:22px;border-radius:12px;background:rgba(8,184,180,.12);color:var(--teal2);font-size:18px}
+.feature h3{margin:0 0 8px;font-size:17px;letter-spacing:-.02em}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+.step{padding-top:18px;border-top:1px solid rgba(116,225,217,.35);counter-increment:step}
+.step:before{content:"0" counter(step);display:block;margin-bottom:20px;color:var(--teal2);font-size:12px;font-weight:750;letter-spacing:.12em}
+.step h3{font-size:16px;margin:0 0 8px}
+.disclaimer{display:flex;justify-content:space-between;gap:36px;align-items:flex-start;padding:28px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025)}
+.disclaimer h3{margin:0 0 7px;font-size:16px}.disclaimer p{max-width:700px;color:var(--muted);margin:0;font-size:14px}
+.footer{padding:30px 0 42px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:#77878b;font-size:12px}
+.footer a{color:#a9b8ba;text-decoration:none}.footer-links{display:flex;gap:22px}
+a:focus-visible{outline:2px solid var(--teal2);outline-offset:4px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:30px;padding:76px 0 72px}.hero-copy{text-align:center}.lead{margin-left:auto;margin-right:auto}.actions{justify-content:center}.visual{min-height:320px}.logo-panel{min-height:245px}.features{grid-template-columns:1fr}.feature{min-height:0}.steps{grid-template-columns:repeat(2,1fr);row-gap:32px}.section{padding:70px 0}}
+@media(max-width:560px){.wrap{width:min(var(--width),calc(100% - 36px))}.nav{height:70px}.nav-links{gap:15px}.nav-links a:not(.github){display:none}.hero{padding-top:65px}h1{font-size:48px}.lead{font-size:16px}.visual{min-height:275px}.logo-panel{min-height:220px;padding:30px 20px;border-radius:23px}.logos{gap:16px}.logos img{height:70px}.steps{grid-template-columns:1fr 1fr;gap:26px 18px}.disclaimer{display:block;padding:22px}.footer{flex-direction:column}.footer-links{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behaviour:auto!important;transition:none!important}}
 </style>
 </head>
-<body><div class="page">
-<header><div class="brand"><img src="https://raw.githubusercontent.com/newmanfr/PureGym-Apple-Wallet/main/assets/puregym.png" alt="PureGym"><img src="https://raw.githubusercontent.com/newmanfr/PureGym-Apple-Wallet/main/assets/awallet.png" alt="Apple Wallet"></div></header>
-<div class="hero"><a class="download" id="download" href="#" aria-disabled="true">Loading<br>Shortcut…</a><p class="status" id="status" role="status" aria-live="polite">Getting the latest shortcut link…</p></div>
-<main>
-<section><h1>PureGym in Apple Wallet</h1><p class="intro">Add your PureGym membership QR code to Apple Wallet using one Apple Shortcut. Set it up on your iPhone and keep your Wallet pass refreshed automatically.</p></section>
-<section><h2>How it works</h2><div class="steps">
-<div class="step"><span class="number">1</span><div><strong>Install the Shortcut</strong><p>Tap Download Shortcut above and add the single PureGym Apple Wallet Shortcut to Apple's Shortcuts app.</p></div></div>
-<div class="step"><span class="number">2</span><div><strong>Complete setup</strong><p>Open the Shortcut and select Setup. It guides you through connecting WalletWallet and entering the details needed to retrieve your PureGym membership QR code.</p></div></div>
-<div class="step"><span class="number">3</span><div><strong>Add your pass</strong><p>Use the Shortcut's Add to Apple Wallet option to add the pass to Wallet. The first pass may show a temporary QR code until Generate QR Code runs successfully.</p></div></div>
-<div class="step"><span class="number">4</span><div><strong>Enable automatic refresh</strong><p>Create a daily Time of Day automation in Shortcuts, select this Shortcut and enable Run Immediately. Use the same time selected during Setup.</p></div></div>
-</div><div class="links"><a href="https://github.com/newmanfr/PureGym-Apple-Wallet/blob/main/instructions.md" target="_blank" rel="noopener noreferrer">Full installation guide</a><a href="https://github.com/newmanfr/PureGym-Apple-Wallet" target="_blank" rel="noopener noreferrer">View GitHub repository</a></div></section>
-<section><h2>What the Shortcut does</h2><p>The Shortcut authenticates with PureGym, retrieves your latest membership QR code and sends it to WalletWallet to create or update your Apple Wallet pass. Setup saves the configuration it needs on your iPhone. A daily Shortcuts automation can run the QR-code update for you.</p><p>The project is designed for iPhone and does not require a computer, Mac, jailbreak or separate automation app. Availability and WalletWallet usage are subject to their services and current limits. The UK is the only region currently confirmed by this project.</p></section>
-<section><div class="notice"><h2>Unofficial project</h2><p>This is an independent community project. It is not affiliated with, endorsed by, or sponsored by PureGym or Apple.</p><p>PureGym and Apple are trademarks of their respective owners. Only download the Shortcut from this repository, and inspect its actions before entering account details.</p></div></section>
-</main><footer><a href="https://github.com/newmanfr/PureGym-Apple-Wallet">PureGym Apple Wallet on GitHub</a></footer>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Main navigation">
+<a class="brand" href="#"><span class="brand-mark">P</span><span>PureGym Wallet</span></a>
+<div class="nav-links"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a class="github" href="https://github.com/newmanfr/PureGym-Apple-Wallet" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+</nav>
+<header class="hero">
+<div class="hero-copy">
+<div class="eyebrow">One Shortcut. Your membership.</div>
+<h1>Your gym pass.<br><span>Right in Wallet.</span></h1>
+<p class="lead">Add your PureGym membership QR code to Apple Wallet with one simple iPhone Shortcut. No computer or separate automation app required.</p>
+<div class="actions"><a class="download" id="download" href="#" aria-disabled="true">Loading Shortcut… <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/newmanfr/PureGym-Apple-Wallet/blob/main/instructions.md" target="_blank" rel="noopener noreferrer">Read the setup guide</a></div>
+<p class="status" id="status" role="status" aria-live="polite">Checking for the latest version…</p>
+</div>
+<div class="visual" aria-label="PureGym and Apple Wallet logos">
+<div class="logo-panel"><div class="logos"><img src="https://raw.githubusercontent.com/newmanfr/PureGym-Apple-Wallet/main/assets/puregym.png" alt="PureGym logo"><span class="logo-divider" aria-hidden="true"></span><img src="https://raw.githubusercontent.com/newmanfr/PureGym-Apple-Wallet/main/assets/awallet.png" alt="Apple Wallet logo"></div><span class="pill-note">Unofficial iPhone Shortcut</span></div>
+</div>
+</header>
+<section class="section" id="features">
+<div class="section-head"><div class="kicker">Made to be simple</div><h2>Less to carry. Easier to access.</h2><p>Your membership QR code, available from Apple Wallet whenever you need it.</p></div>
+<div class="features">
+<article class="feature"><div class="feature-icon" aria-hidden="true">⌁</div><h3>One iPhone Shortcut</h3><p>Install a single Shortcut and follow its built-in setup. Everything is managed from your iPhone.</p></article>
+<article class="feature"><div class="feature-icon" aria-hidden="true">↻</div><h3>Automatic refresh</h3><p>Set a daily Shortcuts automation to refresh your QR code and keep your Wallet pass up to date.</p></article>
+<article class="feature"><div class="feature-icon" aria-hidden="true">▣</div><h3>Apple Wallet pass</h3><p>Keep your PureGym membership pass alongside your other cards in Apple Wallet.</p></article>
+</div>
+</section>
+<section class="section" id="how-it-works">
+<div class="section-head"><div class="kicker">Getting started</div><h2>Set up in four steps.</h2><p>The Shortcut guides you through the initial setup. Follow the full installation guide for exact instructions.</p></div>
+<div class="steps">
+<div class="step"><h3>Install the Shortcut</h3><p>Download it and add it to Apple's Shortcuts app.</p></div>
+<div class="step"><h3>Complete setup</h3><p>Choose Setup and enter the details needed to connect WalletWallet.</p></div>
+<div class="step"><h3>Add to Wallet</h3><p>Use the Add to Apple Wallet option to add your pass.</p></div>
+<div class="step"><h3>Enable refresh</h3><p>Create a daily Time of Day automation to update your QR code.</p></div>
+</div>
+</section>
+<section class="section">
+<div class="disclaimer"><div><h3>Independent community project</h3><p>This project is not affiliated with, endorsed by, or sponsored by PureGym or Apple. PureGym and Apple are trademarks of their respective owners. The UK is the only region currently confirmed to work. Only download the Shortcut from this repository and inspect its actions before entering account details.</p></div><a class="text-link" href="https://github.com/newmanfr/PureGym-Apple-Wallet" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
+</section>
+<footer class="footer"><span>© PureGym Wallet · Independent project</span><div class="footer-links"><a href="https://github.com/newmanfr/PureGym-Apple-Wallet/blob/main/instructions.md">Installation guide</a><a href="https://github.com/newmanfr/PureGym-Apple-Wallet">GitHub repository</a></div></footer>
 </div>
 <script>
-(async()=>{const button=document.getElementById("download"),status=document.getElementById("status");const url="https://raw.githubusercontent.com/newmanfr/PureGym-Apple-Wallet/refs/heads/main/shortcuthelper.json";try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error();const data=await response.json(),link=data["Shortcut Link"];if(typeof link!=="string"||!/^https:\/\/www\.icloud\.com\/shortcuts\/[a-zA-Z0-9-]+$/.test(link))throw Error();button.href=link;button.removeAttribute("aria-disabled");button.innerHTML="Download<br>Shortcut";status.textContent="Latest version: "+(data.Version||"current")}catch{button.removeAttribute("href");button.setAttribute("aria-disabled","true");button.innerHTML="Shortcut<br>Unavailable";status.textContent="The download link could not be loaded. Please try again later or use the GitHub repository."}})();
-</script></body></html>
+(async()=>{const button=document.getElementById("download"),status=document.getElementById("status");const endpoint="https://raw.githubusercontent.com/newmanfr/PureGym-Apple-Wallet/refs/heads/main/shortcuthelper.json";try{const response=await fetch(endpoint,{cache:"no-store"});if(!response.ok)throw Error("Could not load shortcut metadata");const data=await response.json(),link=data["Shortcut Link"];if(typeof link!=="string"||!/^https:\/\/www\.icloud\.com\/shortcuts\/[a-zA-Z0-9-]+$/.test(link))throw Error("Invalid shortcut link");button.href=link;button.removeAttribute("aria-disabled");button.innerHTML='Download Shortcut <span aria-hidden="true">↗</span>';status.textContent="Latest version "+(data.Version||"available")}catch{button.removeAttribute("href");button.setAttribute("aria-disabled","true");button.textContent="Shortcut unavailable";status.textContent="The download link could not be loaded. Please try again shortly or use the GitHub repository."}})();
+</script>
+</body>
+</html>
