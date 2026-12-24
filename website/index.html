@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202020">
+<meta name="description" content="Add your PureGym membership QR code to Apple Wallet using one unofficial iPhone Shortcut.">
+<title>PureGym Apple Wallet</title>
+<style>
+:root{color-scheme:dark;--bg:#202020;--teal:#079da3;--text:#f7f7f7;--muted:#bdbdbd;--line:#414141}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.page{width:min(900px,calc(100% - 36px));margin:auto}header{display:flex;justify-content:center;padding:76px 0 0}.brand{display:flex;align-items:center;justify-content:center;gap:18px}.brand img{height:74px;width:auto;max-width:46%;object-fit:contain}
+.hero{text-align:center;padding:112px 0 82px}.download{display:inline-flex;align-items:center;justify-content:center;min-width:330px;min-height:104px;padding:18px 42px;border-radius:999px;background:var(--teal);color:white;text-decoration:none;font-size:clamp(25px,4vw,34px);font-weight:750;line-height:1.18;transition:background .2s,transform .2s}.download:hover{background:#08b0b5;transform:translateY(-2px)}.download:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}.download[aria-disabled=true]{opacity:.7;cursor:wait}.status{min-height:26px;margin:14px 0 0;color:var(--muted);font-size:14px}
+main{width:min(680px,100%);margin:auto}section{padding:28px 0;border-top:1px solid var(--line)}h1{margin:0 0 12px;text-align:center;font-size:clamp(28px,5vw,38px);line-height:1.2}h2{margin:0 0 12px;font-size:22px}p{margin:0 0 12px;color:var(--muted)}.intro{max-width:610px;margin:18px auto 0;text-align:center}
+.steps{display:grid;gap:18px;margin-top:20px}.step{display:grid;grid-template-columns:38px 1fr;gap:14px}.number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);font-weight:700}.step strong{display:block;margin-bottom:3px}.step p{margin:0}.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}.links a{color:#50d1d2;text-underline-offset:4px}.notice{padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#292929}.notice p:last-child{margin:0}footer{padding:30px 0 46px;text-align:center;color:#929292;font-size:13px}
+@media(max-width:560px){header{padding-top:54px}.brand{gap:10px}.brand img{height:auto;max-height:54px}.hero{padding:86px 0 64px}.download{min-width:min(310px,100%);min-height:88px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body><div class="page">
+<header><div class="brand"><img src="https://raw.githubusercontent.com/newmanfr/PureGym-Apple-Wallet/main/assets/puregym.png" alt="PureGym"><img src="https://raw.githubusercontent.com/newmanfr/PureGym-Apple-Wallet/main/assets/awallet.png" alt="Apple Wallet"></div></header>
+<div class="hero"><a class="download" id="download" href="#" aria-disabled="true">Loading<br>Shortcut…</a><p class="status" id="status" role="status" aria-live="polite">Getting the latest shortcut link…</p></div>
+<main>
+<section><h1>PureGym in Apple Wallet</h1><p class="intro">Add your PureGym membership QR code to Apple Wallet using one Apple Shortcut. Set it up on your iPhone and keep your Wallet pass refreshed automatically.</p></section>
+<section><h2>How it works</h2><div class="steps">
+<div class="step"><span class="number">1</span><div><strong>Install the Shortcut</strong><p>Tap Download Shortcut above and add the single PureGym Apple Wallet Shortcut to Apple's Shortcuts app.</p></div></div>
+<div class="step"><span class="number">2</span><div><strong>Complete setup</strong><p>Open the Shortcut and select Setup. It guides you through connecting WalletWallet and entering the details needed to retrieve your PureGym membership QR code.</p></div></div>
+<div class="step"><span class="number">3</span><div><strong>Add your pass</strong><p>Use the Shortcut's Add to Apple Wallet option to add the pass to Wallet. The first pass may show a temporary QR code until Generate QR Code runs successfully.</p></div></div>
+<div class="step"><span class="number">4</span><div><strong>Enable automatic refresh</strong><p>Create a daily Time of Day automation in Shortcuts, select this Shortcut and enable Run Immediately. Use the same time selected during Setup.</p></div></div>
+</div><div class="links"><a href="https://github.com/newmanfr/PureGym-Apple-Wallet/blob/main/instructions.md" target="_blank" rel="noopener noreferrer">Full installation guide</a><a href="https://github.com/newmanfr/PureGym-Apple-Wallet" target="_blank" rel="noopener noreferrer">View GitHub repository</a></div></section>
+<section><h2>What the Shortcut does</h2><p>The Shortcut authenticates with PureGym, retrieves your latest membership QR code and sends it to WalletWallet to create or update your Apple Wallet pass. Setup saves the configuration it needs on your iPhone. A daily Shortcuts automation can run the QR-code update for you.</p><p>The project is designed for iPhone and does not require a computer, Mac, jailbreak or separate automation app. Availability and WalletWallet usage are subject to their services and current limits. The UK is the only region currently confirmed by this project.</p></section>
+<section><div class="notice"><h2>Unofficial project</h2><p>This is an independent community project. It is not affiliated with, endorsed by, or sponsored by PureGym or Apple.</p><p>PureGym and Apple are trademarks of their respective owners. Only download the Shortcut from this repository, and inspect its actions before entering account details.</p></div></section>
+</main><footer><a href="https://github.com/newmanfr/PureGym-Apple-Wallet">PureGym Apple Wallet on GitHub</a></footer>
+</div>
+<script>
+(async()=>{const button=document.getElementById("download"),status=document.getElementById("status");const url="https://raw.githubusercontent.com/newmanfr/PureGym-Apple-Wallet/refs/heads/main/shortcuthelper.json";try{const response=await fetch(url,{cache:"no-store"});if(!response.ok)throw Error();const data=await response.json(),link=data["Shortcut Link"];if(typeof link!=="string"||!/^https:\/\/www\.icloud\.com\/shortcuts\/[a-zA-Z0-9-]+$/.test(link))throw Error();button.href=link;button.removeAttribute("aria-disabled");button.innerHTML="Download<br>Shortcut";status.textContent="Latest version: "+(data.Version||"current")}catch{button.removeAttribute("href");button.setAttribute("aria-disabled","true");button.innerHTML="Shortcut<br>Unavailable";status.textContent="The download link could not be loaded. Please try again later or use the GitHub repository."}})();
+</script></body></html>
