@@ -11,7 +11,10 @@
 **PureGym-Apple-Wallet
 Create a Wallet Pass on iPhone**
 
-Quick disclaimer: Right now only the UK 🇬🇧 is confirmed to work. If your region works with this please let me know. 
+Countries:
+UK ✅
+USA ❌
+Other countries ❓
 
 [![Join Discord](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://dsc.gg/newmanserver)
 
